@@ -1,0 +1,3077 @@
+<!doctype html>
+<html lang="vi" data-ui-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dàn Hồ Sơ Dự Án — Atelier Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Preloaded 16+ Vietnamese-Supported Architectural & Editorial Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Dancing+Script:wght@500;700&family=Fraunces:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Lexend:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&family=Manrope:wght@300;400;500;600;700&family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Newsreader:ital,wght@0,400;0,600;1,400&family=Oswald:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Prata&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   1. DESIGN TOKENS — APPLE-INSPIRED LIQUID GLASS (OBSIDIAN · WHITE · GOLD)
+   ========================================================================== */
+:root {
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Obsidian Dark Mode Liquid Glass (Default) */
+  --bg-canvas: #050507;
+  --bg-grid: rgba(255, 255, 255, 0.028);
+
+  --glass-fill: linear-gradient(135deg, rgba(255, 255, 255, 0.095) 0%, rgba(255, 255, 255, 0.025) 48%, rgba(212, 175, 55, 0.055) 100%);
+  --glass-fill-strong: linear-gradient(135deg, rgba(28, 28, 34, 0.86) 0%, rgba(14, 14, 18, 0.9) 100%);
+  --glass-fill-subtle: rgba(255, 255, 255, 0.045);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-border-hover: rgba(243, 209, 121, 0.42);
+  --glass-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.32),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.45),
+    inset 1px 0 0 rgba(255, 255, 255, 0.09),
+    0 24px 60px rgba(0, 0, 0, 0.6);
+  --glass-shadow-sm:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.25),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.35),
+    0 12px 28px rgba(0, 0, 0, 0.45);
+
+  --ink: #FAFAFA;
+  --ink-muted: #A9A9B3;
+  --ink-soft: #6C6C76;
+  --line: rgba(255, 255, 255, 0.09);
+
+  --gold: #E5C158;
+  --gold-deep: #D4AF37;
+  --gold-bright: #F5D98B;
+  --gold-soft: rgba(212, 175, 55, 0.14);
+  --gold-border: rgba(243, 209, 121, 0.38);
+
+  --cta-bg: linear-gradient(135deg, #F5D98B 0%, #D4AF37 52%, #B88E26 100%);
+  --cta-fg: #09090C;
+
+  --orb-gold: radial-gradient(circle, rgba(212, 175, 55, 0.24) 0%, rgba(212, 175, 55, 0) 68%);
+  --orb-pearl: radial-gradient(circle, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0) 68%);
+  --orb-amber: radial-gradient(circle, rgba(138, 101, 24, 0.26) 0%, rgba(138, 101, 24, 0) 70%);
+
+  --hud-h: 64px;
+  --sidebar-w: 332px;
+  --radius-panel: 24px;
+  --radius-card: 16px;
+  --radius-ctrl: 12px;
+  --radius-pill: 999px;
+
+  --font-ui: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+}
+
+/* Optional Sleek Light Liquid Glass Theme */
+html[data-ui-theme="light"] {
+  --bg-canvas: #F3F2EE;
+  --bg-grid: rgba(17, 17, 20, 0.04);
+
+  --glass-fill: linear-gradient(135deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.48) 55%, rgba(212, 175, 55, 0.1) 100%);
+  --glass-fill-strong: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(248, 246, 240, 0.88) 100%);
+  --glass-fill-subtle: rgba(17, 17, 20, 0.045);
+  --glass-border: rgba(255, 255, 255, 0.85);
+  --glass-border-hover: rgba(184, 138, 40, 0.5);
+  --glass-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.95),
+    inset 0 -1px 1px rgba(17, 17, 20, 0.06),
+    0 20px 50px rgba(17, 17, 20, 0.1),
+    0 0 0 1px rgba(17, 17, 20, 0.07);
+  --glass-shadow-sm:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.9),
+    0 10px 24px rgba(17, 17, 20, 0.08),
+    0 0 0 1px rgba(17, 17, 20, 0.06);
+
+  --ink: #111114;
+  --ink-muted: #575761;
+  --ink-soft: #858590;
+  --line: rgba(17, 17, 20, 0.1);
+
+  --gold: #B88A28;
+  --gold-deep: #9E731B;
+  --gold-bright: #D4AF37;
+  --gold-soft: rgba(184, 138, 40, 0.13);
+  --gold-border: rgba(184, 138, 40, 0.38);
+
+  --cta-bg: linear-gradient(135deg, #16161A 0%, #09090C 100%);
+  --cta-fg: #F5D98B;
+
+  --orb-gold: radial-gradient(circle, rgba(212, 175, 55, 0.25) 0%, rgba(212, 175, 55, 0) 68%);
+  --orb-pearl: radial-gradient(circle, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0) 68%);
+  --orb-amber: radial-gradient(circle, rgba(212, 175, 55, 0.16) 0%, rgba(212, 175, 55, 0) 70%);
+}
+
+/* ==========================================================================
+   2. BASE, ARCHITECTURAL GRID & DRIFTING AMBIENT ORBS
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(var(--bg-grid) 1px, transparent 1px),
+    linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
+  background-size: 24px 24px, 120px 120px, 120px 120px;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background-color 0.4s ease, color 0.35s ease;
+}
+
+/* Drifting Organic Ambient Orbs */
+.ambient-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px);
+  will-change: transform;
+}
+.orb-1 {
+  width: 56vw; height: 56vw; max-width: 780px; max-height: 780px;
+  top: -18vw; left: -12vw;
+  background: var(--orb-gold);
+  animation: drift1 26s ease-in-out infinite alternate;
+}
+.orb-2 {
+  width: 48vw; height: 48vw; max-width: 680px; max-height: 680px;
+  bottom: -16vw; right: -8vw;
+  background: var(--orb-amber);
+  animation: drift2 32s ease-in-out infinite alternate;
+}
+.orb-3 {
+  width: 40vw; height: 40vw; max-width: 560px; max-height: 560px;
+  top: 28vh; left: 45vw;
+  background: var(--orb-pearl);
+  animation: drift3 22s ease-in-out infinite alternate;
+}
+@keyframes drift1 {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(8vw, 6vh) scale(1.12); }
+}
+@keyframes drift2 {
+  0% { transform: translate(0, 0) scale(1.05); }
+  100% { transform: translate(-7vw, -8vh) scale(0.94); }
+}
+@keyframes drift3 {
+  0% { transform: translate(0, 0) scale(0.95); }
+  100% { transform: translate(-6vw, 7vh) scale(1.1); }
+}
+
+/* ==========================================================================
+   3. TRUE LIQUID GLASS SURFACE + POINTER-TRACKED SPECULAR SHEEN
+   ========================================================================== */
+.liquid-glass {
+  position: relative;
+  background: var(--glass-fill);
+  backdrop-filter: blur(32px) saturate(190%) brightness(1.08);
+  -webkit-backdrop-filter: blur(32px) saturate(190%) brightness(1.08);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Pointer-tracked specular sheen overlay */
+.sheen-track {
+  position: relative;
+  overflow: hidden;
+}
+.sheen-track::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    280px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.15),
+    rgba(212, 175, 55, 0.07) 42%,
+    transparent 72%
+  );
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+.sheen-track:hover::before { opacity: 1; }
+.sheen-track > * { position: relative; z-index: 2; }
+
+/* ==========================================================================
+   4. FLOATING TOP HUD BAR
+   ========================================================================== */
+.hud-bar {
+  position: fixed;
+  top: 14px;
+  left: 16px;
+  right: 16px;
+  height: var(--hud-h);
+  z-index: 60;
+  border-radius: var(--radius-pill);
+  padding: 0 12px 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hud-left, .hud-right, .hud-center {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hud-left { min-width: 0; }
+
+.emblem {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(212,175,55,0.18));
+  border: 1px solid var(--gold-border);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 1px rgba(255,255,255,0.4), 0 4px 14px rgba(212,175,55,0.22);
+}
+.emblem svg { width: 18px; height: 18px; }
+
+.brand-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  min-width: 0;
+}
+.brand-name {
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.brand-sub {
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+/* Telemetry Glass Pill */
+.telemetry-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-fill-subtle);
+  border: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+.telemetry-pill[hidden] { display: none; }
+.telemetry-item strong {
+  color: var(--ink);
+  font-weight: 700;
+  margin-right: 3px;
+}
+.telemetry-sep {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--gold);
+  opacity: 0.7;
+}
+
+/* Buttons & Interactive Controls */
+.btn {
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-fill-subtle);
+  color: var(--ink);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  white-space: nowrap;
+  transition: transform 0.18s var(--ease-spring), border-color 0.2s ease, background 0.2s ease, box-shadow 0.25s ease;
+}
+.btn:hover {
+  border-color: var(--glass-border-hover);
+  background: rgba(255, 255, 255, 0.09);
+}
+.btn:active { transform: scale(0.96); }
+.btn svg { width: 15px; height: 15px; flex-shrink: 0; stroke-width: 1.65; }
+
+.btn-icon {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+}
+
+/* Primary Gold Liquid CTA with Light Sweep */
+.btn-gold {
+  position: relative;
+  overflow: hidden;
+  background: var(--cta-bg);
+  color: var(--cta-fg);
+  border: 1px solid rgba(255, 245, 210, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 8px 24px rgba(212, 175, 55, 0.3);
+  padding: 9px 18px;
+}
+.btn-gold::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -120%;
+  width: 70%;
+  height: 200%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.48), transparent);
+  transform: skewX(-24deg);
+  transition: left 0.65s var(--ease-smooth);
+  pointer-events: none;
+}
+.btn-gold:hover::after { left: 150%; }
+.btn-gold:hover {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 12px 32px rgba(212, 175, 55, 0.45);
+  border-color: #FFF3CC;
+}
+
+/* Zoom Pill */
+.zoom-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-fill-subtle);
+  border: 1px solid var(--line);
+  gap: 2px;
+}
+.zoom-btn {
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  height: 28px;
+  min-width: 28px;
+  padding: 0 8px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: all 0.2s ease;
+}
+.zoom-btn:hover { color: var(--ink); background: rgba(255, 255, 255, 0.08); }
+.zoom-val {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink);
+  min-width: 42px;
+  text-align: center;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   5. WORKSPACE LAYOUT & COLLAPSIBLE LIQUID GLASS SIDEBAR
+   ========================================================================== */
+.workspace {
+  position: relative;
+  z-index: 1;
+  padding: calc(var(--hud-h) + 28px) 16px 64px;
+  min-height: 100vh;
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.sidebar {
+  width: var(--sidebar-w);
+  flex-shrink: 0;
+  position: sticky;
+  top: calc(var(--hud-h) + 28px);
+  max-height: calc(100vh - var(--hud-h) - 44px);
+  border-radius: var(--radius-panel);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: width 0.35s var(--ease-spring), opacity 0.25s ease, transform 0.35s var(--ease-spring);
+}
+.sidebar.collapsed {
+  width: 0;
+  opacity: 0;
+  border-width: 0;
+  pointer-events: none;
+  transform: translateX(-20px);
+}
+
+/* Morphing Sliding Pill 3-Tab Switcher */
+.tab-rail {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 12px 12px 8px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-fill-subtle);
+  border: 1px solid var(--line);
+}
+.tab-indicator {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(212, 175, 55, 0.22));
+  border: 1px solid var(--gold-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: transform 0.38s var(--ease-spring), width 0.38s var(--ease-spring);
+  pointer-events: none;
+}
+.tab-btn {
+  position: relative;
+  z-index: 1;
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 6px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: color 0.2s ease;
+}
+.tab-btn.active { color: var(--ink); }
+.tab-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  background: var(--gold);
+  color: #09090C;
+}
+
+.sidebar-scroll {
+  padding: 8px 14px 18px;
+  overflow-y: auto;
+  flex: 1;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.16) transparent;
+}
+.tab-panel { display: none; flex-direction: column; gap: 15px; }
+.tab-panel.active { display: flex; animation: panelIn 0.3s var(--ease-spring); }
+@keyframes panelIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.sec-title {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  margin: 4px 0 -6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field label { font-size: 12px; font-weight: 500; color: var(--ink-muted); }
+
+.glass-input, .glass-select {
+  width: 100%;
+  font-family: inherit;
+  font-size: 13px;
+  padding: 9px 12px;
+  border-radius: var(--radius-ctrl);
+  border: 1px solid var(--line);
+  background: var(--glass-fill-subtle);
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.glass-select option { background: #141418; color: #FAFAFA; }
+html[data-ui-theme="light"] .glass-select option { background: #FFFFFF; color: #111114; }
+.glass-input:focus, .glass-select:focus {
+  border-color: var(--gold-border);
+  box-shadow: 0 0 0 3px var(--gold-soft);
+}
+
+/* Dropzone Card inside Sidebar */
+.drop-card {
+  padding: 16px 14px;
+  border-radius: var(--radius-card);
+  border: 1px dashed var(--gold-border);
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(255, 255, 255, 0.02));
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.drop-card p { margin: 0; font-size: 12px; color: var(--ink-muted); }
+.drop-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.file-pick { position: relative; overflow: hidden; }
+.file-pick input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+
+/* Logo Settings Card */
+.glass-card {
+  padding: 12px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--line);
+  background: var(--glass-fill-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.logo-head { display: flex; align-items: center; gap: 10px; }
+.logo-box {
+  width: 52px; height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.25);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  font-size: 10px;
+  color: var(--ink-soft);
+}
+.logo-box img { max-width: 90%; max-height: 90%; object-fit: contain; }
+.slider-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+.slider-row span:first-child { min-width: 54px; }
+.slider-row input[type="range"] { flex: 1; accent-color: var(--gold); cursor: pointer; }
+
+/* 4 Architectural Paper Themes */
+.theme-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.theme-card {
+  padding: 9px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--glass-fill-subtle);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  text-align: left;
+  font-family: inherit;
+  color: var(--ink);
+  transition: all 0.2s var(--ease-spring);
+}
+.theme-card:hover { border-color: var(--glass-border-hover); transform: translateY(-1px); }
+.theme-card.active {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px var(--gold-soft), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+.theme-swatch {
+  height: 40px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 3px;
+}
+.theme-swatch i { display: block; height: 2px; width: 24px; border-radius: 2px; }
+.theme-swatch b { display: block; height: 3px; width: 44px; border-radius: 2px; opacity: 0.7; }
+.sw-obsidian { background: #0E0F13; }
+.sw-obsidian i { background: #D4AF37; }
+.sw-obsidian b { background: #F7F5F0; }
+.sw-alabaster { background: #FAF9F6; }
+.sw-alabaster i { background: #B8902C; }
+.sw-alabaster b { background: #141418; }
+.sw-travertine { background: #EFE8DC; }
+.sw-travertine i { background: #A87D28; }
+.sw-travertine b { background: #231E18; }
+.sw-graphite { background: #1C1E24; }
+.sw-graphite i { background: #E5C158; }
+.sw-graphite b { background: #F2F0EB; }
+.theme-label { font-size: 11.5px; font-weight: 600; }
+
+/* Mini Visual Grid Layout Picker (1, 2, 3, 4, 6) */
+.layout-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.layout-btn {
+  padding: 8px 4px 6px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--glass-fill-subtle);
+  color: var(--ink-muted);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  transition: all 0.2s var(--ease-spring);
+}
+.layout-btn:hover { border-color: var(--glass-border-hover); color: var(--ink); }
+.layout-btn.active {
+  border-color: var(--gold);
+  background: var(--gold-soft);
+  color: var(--gold-bright);
+}
+.mini-boxes {
+  width: 28px; height: 20px;
+  display: grid;
+  gap: 2px;
+}
+.mini-boxes span {
+  background: currentColor;
+  border-radius: 2px;
+  opacity: 0.75;
+}
+.mb-1 { grid-template-columns: 1fr; }
+.mb-2 { grid-template-columns: 1fr 1fr; }
+.mb-3 { grid-template-columns: 1.3fr 1fr; grid-template-rows: 1fr 1fr; }
+.mb-3 span:first-child { grid-row: 1 / span 2; }
+.mb-4 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+.mb-6 { grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; }
+
+/* Segmented Mini Control */
+.seg-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-fill-subtle);
+  border: 1px solid var(--line);
+  gap: 3px;
+}
+.seg-row.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.seg-item {
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 6px 8px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.seg-item.active {
+  background: linear-gradient(135deg, rgba(255,255,255,0.16), rgba(212,175,55,0.22));
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--gold-border);
+}
+
+/* Toggle Switches */
+.toggle-list { display: flex; flex-direction: column; gap: 7px; }
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 11px;
+  border-radius: 12px;
+  background: var(--glass-fill-subtle);
+  border: 1px solid var(--line);
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.switch { position: relative; width: 36px; height: 20px; flex-shrink: 0; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.switch-track {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  transition: 0.25s;
+}
+html[data-ui-theme="light"] .switch-track { background: rgba(17, 17, 20, 0.18); }
+.switch-track::before {
+  content: '';
+  position: absolute;
+  width: 14px; height: 14px;
+  left: 3px; top: 3px;
+  border-radius: 50%;
+  background: #fff;
+  transition: 0.25s var(--ease-spring);
+}
+.switch input:checked + .switch-track { background: var(--gold-deep); }
+.switch input:checked + .switch-track::before { transform: translateX(16px); }
+
+/* Rooms & Photos Manager */
+.room-list { display: flex; flex-direction: column; gap: 9px; }
+.room-card {
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--glass-fill-subtle);
+  overflow: hidden;
+  transition: border-color 0.2s ease, opacity 0.2s ease;
+}
+.room-card.hidden-room { opacity: 0.48; }
+.room-head {
+  padding: 8px 9px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.room-input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 4px 6px;
+  border-radius: 8px;
+}
+.room-input:focus { outline: none; border-color: var(--gold-border); background: rgba(0,0,0,0.25); }
+.room-pill {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--gold-soft);
+  color: var(--gold-bright);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.mini-ic {
+  width: 24px; height: 24px;
+  border-radius: 7px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+.mini-ic:hover { background: rgba(255,255,255,0.1); color: var(--ink); }
+.mini-ic.danger:hover { color: #FF6B6B; }
+.mini-ic svg { width: 13px; height: 13px; }
+
+.room-drawer {
+  display: none;
+  padding: 2px 9px 10px;
+  flex-direction: column;
+  gap: 8px;
+}
+.room-card.expanded .room-drawer { display: flex; }
+.thumb-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.thumb-box {
+  position: relative;
+  aspect-ratio: 4/3;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1.5px solid transparent;
+  background: #000;
+}
+.thumb-box.is-divider { border-color: var(--gold); }
+.thumb-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb-ov {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 25%, rgba(0,0,0,0.82));
+  opacity: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 3px;
+  transition: opacity 0.2s ease;
+}
+.thumb-box:hover .thumb-ov { opacity: 1; }
+.thumb-top, .thumb-bot { display: flex; justify-content: space-between; gap: 2px; }
+.t-btn {
+  border: 0;
+  background: rgba(15,15,18,0.82);
+  color: #fff;
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 2px 4px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.t-btn:hover { background: var(--gold-deep); color: #09090C; }
+.t-btn.del:hover { background: #D64545; color: #fff; }
+
+/* ==========================================================================
+   6. FLOATING LIQUID GLASS RICH-TEXT TOOLBAR & VIETNAMESE FONT PICKER
+   ========================================================================== */
+.rt-toolbar {
+  position: fixed;
+  top: calc(var(--hud-h) + 26px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-16px) scale(0.95);
+  z-index: 80;
+  border-radius: var(--radius-pill);
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease, transform 0.34s var(--ease-spring);
+  max-width: calc(100vw - 24px);
+}
+.rt-toolbar.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+.rt-sep {
+  width: 1px;
+  height: 20px;
+  background: var(--line);
+  margin: 0 3px;
+  flex-shrink: 0;
+}
+
+.rt-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  height: 30px;
+  min-width: 30px;
+  padding: 0 7px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+.rt-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--line);
+}
+.rt-btn.active {
+  background: var(--gold-soft);
+  border-color: var(--gold-border);
+  color: var(--gold-bright);
+}
+.rt-btn svg { width: 14px; height: 14px; }
+
+.rt-font-trigger {
+  max-width: 158px;
+  padding: 0 11px;
+  background: var(--glass-fill-subtle);
+  border-color: var(--line);
+}
+.rt-font-trigger span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Color Swatch Popover & Font Picker Popover */
+.rt-popover {
+  position: fixed;
+  top: calc(var(--hud-h) + 74px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px) scale(0.96);
+  z-index: 85;
+  border-radius: 22px;
+  padding: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.28s var(--ease-spring);
+}
+.rt-popover.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+.font-popover {
+  width: 380px;
+  max-width: calc(100vw - 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.font-list {
+  max-height: 230px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.2) transparent;
+}
+.font-cat {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  margin: 6px 4px 2px;
+}
+.font-item {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  padding: 7px 10px;
+  border-radius: 10px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 15px;
+  transition: all 0.15s ease;
+}
+.font-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--gold-border);
+}
+.font-item small {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  color: var(--ink-soft);
+}
+
+.font-add-box {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.font-add-row { display: flex; gap: 6px; }
+.font-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.font-chip {
+  border: 1px solid var(--line);
+  background: var(--glass-fill-subtle);
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.font-chip:hover { border-color: var(--gold-border); color: var(--gold-bright); }
+
+.color-popover {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: var(--radius-pill);
+}
+.color-dot {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255,255,255,0.35);
+  cursor: pointer;
+  transition: transform 0.15s var(--ease-spring);
+}
+.color-dot:hover { transform: scale(1.18); }
+
+/* ==========================================================================
+   7. MAIN STAGE, EMPTY STATE & QUICK PAGE NAVIGATOR
+   ========================================================================== */
+.stage {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-right: 44px;
+}
+
+.empty-hero {
+  width: 100%;
+  max-width: 680px;
+  margin: 5vh auto;
+  padding: 52px 36px;
+  border-radius: 30px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.empty-hero[hidden] { display: none; }
+.empty-emblem {
+  width: 72px; height: 72px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(212,175,55,0.22), rgba(255,255,255,0.04));
+  border: 1px solid var(--gold-border);
+  display: grid;
+  place-items: center;
+  color: var(--gold-bright);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,0.35), 0 12px 30px rgba(212,175,55,0.18);
+}
+.empty-emblem svg { width: 32px; height: 32px; }
+.empty-hero h2 {
+  margin: 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+.empty-hero p {
+  margin: 0;
+  max-width: 480px;
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+.path-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-fill-subtle);
+  border: 1px solid var(--line);
+  color: var(--gold-bright);
+}
+.empty-btns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+/* Right Floating Quick Page Navigator */
+.page-nav {
+  position: fixed;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 45;
+  border-radius: var(--radius-pill);
+  padding: 10px 7px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.page-nav[hidden] { display: none; }
+.nav-dot {
+  position: relative;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.2s var(--ease-spring);
+}
+.nav-dot:hover {
+  transform: scale(1.35);
+  background: var(--gold);
+  border-color: var(--gold-bright);
+}
+.nav-dot::after {
+  content: attr(data-label);
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%) translateX(6px);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(12, 12, 16, 0.92);
+  border: 1px solid var(--gold-border);
+  color: #FAFAFA;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.2s var(--ease-spring);
+}
+.nav-dot:hover::after { opacity: 1; transform: translateY(-50%) translateX(0); }
+
+/* ==========================================================================
+   8. A4 LANDSCAPE BOOK & 4 ARCHITECTURAL PAPER THEMES
+   ========================================================================== */
+#book {
+  width: 100%;
+  max-width: 1060px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  transition: max-width 0.3s var(--ease-spring);
+  --deck-heading-font: 'Cormorant Garamond', Georgia, serif;
+  --deck-body-font: 'Be Vietnam Pro', sans-serif;
+  --logo-w: 11cqw;
+  --logo-op: 0.95;
+  --img-radius: 0.45cqw;
+}
+
+#book.paper-obsidian {
+  --paper: #0E0F13;
+  --paper-ink: #F7F5F0;
+  --paper-muted: #9E9B93;
+  --paper-accent: #D4AF37;
+  --paper-line: rgba(247, 245, 240, 0.14);
+}
+#book.paper-alabaster {
+  --paper: #FAF9F6;
+  --paper-ink: #141418;
+  --paper-muted: #68665E;
+  --paper-accent: #B8902C;
+  --paper-line: rgba(20, 20, 24, 0.12);
+}
+#book.paper-travertine {
+  --paper: #EFE8DC;
+  --paper-ink: #231E18;
+  --paper-muted: #706253;
+  --paper-accent: #A87D28;
+  --paper-line: rgba(35, 30, 24, 0.14);
+}
+#book.paper-graphite {
+  --paper: #1C1E24;
+  --paper-ink: #F2F0EB;
+  --paper-muted: #A1A4AE;
+  --paper-accent: #E5C158;
+  --paper-line: rgba(242, 240, 235, 0.14);
+}
+
+.page-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  animation: sheetIn 0.45s var(--ease-spring) backwards;
+}
+@keyframes sheetIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.sheet-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-fill-subtle);
+  border: 1px solid var(--line);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.sheet-label b { color: var(--gold); }
+
+.page {
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: 297 / 210;
+  background: var(--paper);
+  color: var(--paper-ink);
+  font-family: var(--deck-body-font);
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+/* Brand Logo Placement */
+.page-logo {
+  position: absolute;
+  max-width: var(--logo-w);
+  max-height: 7.5cqw;
+  opacity: var(--logo-op);
+  object-fit: contain;
+  z-index: 6;
+  pointer-events: none;
+}
+.page-logo.pos-tr { right: 4cqw; top: 3.2cqw; }
+.page-logo.pos-tl { left: 4cqw; top: 3.2cqw; }
+.page-logo.pos-br { right: 4cqw; bottom: 4.5cqw; }
+
+/* Editable Text Styling & Hint */
+.page [contenteditable="true"] {
+  outline: none;
+  border-radius: 0.3cqw;
+  transition: outline-color 0.15s ease, background 0.15s ease;
+  cursor: text;
+}
+.page [contenteditable="true"]:hover {
+  outline: 1.5px dashed var(--paper-accent);
+  outline-offset: 4px;
+}
+.page [contenteditable="true"]:focus {
+  outline: 1.5px solid var(--paper-accent);
+  outline-offset: 4px;
+  background: rgba(212, 175, 55, 0.08);
+}
+
+/* Cover & Room Divider Layouts */
+.full-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.editorial-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(5,5,7,0.12) 0%, rgba(5,5,7,0.22) 45%, rgba(5,5,7,0.84) 100%);
+  padding: 6cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  color: #FFFFFF;
+}
+.gold-hairline {
+  width: 6.5cqw;
+  height: 0.22cqw;
+  background: var(--paper-accent);
+  margin-bottom: 1.8cqw;
+}
+.deck-h1 {
+  font-family: var(--deck-heading-font);
+  font-size: 6.2cqw;
+  font-weight: 500;
+  line-height: 1.08;
+  margin: 0 0 1.4cqw;
+}
+.deck-sub {
+  font-size: 2cqw;
+  font-weight: 400;
+  margin: 0;
+  opacity: 0.9;
+}
+.deck-meta {
+  font-size: 1.45cqw;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #F5D98B;
+  margin: 1.4cqw 0 0;
+}
+.divider-index {
+  font-family: var(--deck-heading-font);
+  font-size: 2.2cqw;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: #F5D98B;
+  margin-bottom: 0.8cqw;
+}
+
+/* Table of Contents */
+.toc-wrap {
+  position: absolute;
+  inset: 6cqw;
+  display: grid;
+  grid-template-columns: 0.92fr 1.35fr;
+  gap: 5cqw;
+  align-items: center;
+}
+.toc-left {
+  height: 78%;
+  border-right: 1px solid var(--paper-line);
+  padding-right: 4cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.toc-kicker {
+  font-size: 1.3cqw;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--paper-accent);
+  margin-bottom: 1cqw;
+}
+.toc-title {
+  font-family: var(--deck-heading-font);
+  font-size: 5.2cqw;
+  font-weight: 500;
+  line-height: 1.08;
+  margin: 0 0 1.6cqw;
+}
+.toc-proj { font-size: 1.65cqw; color: var(--paper-muted); margin: 0; }
+.toc-items { display: flex; flex-direction: column; gap: 1.5cqw; }
+.toc-row {
+  display: flex;
+  align-items: baseline;
+  gap: 2cqw;
+  padding-bottom: 1cqw;
+  border-bottom: 1px solid var(--paper-line);
+}
+.toc-num {
+  font-family: var(--deck-heading-font);
+  font-size: 2.2cqw;
+  font-weight: 600;
+  color: var(--paper-accent);
+  min-width: 3.4cqw;
+}
+.toc-name { flex: 1; font-size: 2cqw; font-weight: 500; }
+.toc-cnt { font-size: 1.4cqw; color: var(--paper-muted); }
+
+/* Photo Grids (1, 2, 3, 4, 6) */
+.photo-grid {
+  position: absolute;
+  inset: 4.2cqw 4.2cqw 7.4cqw;
+  display: grid;
+  gap: 1.6cqw;
+}
+.photo-grid.no-foot { inset: 4.2cqw; }
+.pg-1 { grid-template-columns: 1fr; grid-template-rows: 1fr; }
+.pg-2 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr; }
+.pg-3 { grid-template-columns: 1.35fr 1fr; grid-template-rows: 1fr 1fr; }
+.pg-3 .photo-cell:first-child { grid-row: 1 / span 2; }
+.pg-4 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+.pg-6 { grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; }
+
+.photo-cell {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7cqw;
+}
+.photo-frame {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--img-radius);
+}
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+#book.fit-cover .photo-frame img { object-fit: cover; }
+
+.photo-caption {
+  font-size: 1.35cqw;
+  color: var(--paper-muted);
+  text-align: left;
+  padding: 0 0.2cqw;
+}
+
+/* Footer */
+.page-foot {
+  position: absolute;
+  left: 4.2cqw;
+  right: 4.2cqw;
+  bottom: 2.2cqw;
+  padding-top: 1cqw;
+  border-top: 1px solid var(--paper-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 1.3cqw;
+  color: var(--paper-muted);
+}
+.page-foot-num { font-weight: 600; color: var(--paper-accent); }
+
+/* Thank You Page */
+.thanks-wrap {
+  position: absolute;
+  inset: 8cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.thanks-h {
+  font-family: var(--deck-heading-font);
+  font-size: 5.8cqw;
+  font-weight: 500;
+  margin: 0 0 1.4cqw;
+}
+.thanks-studio {
+  font-size: 1.85cqw;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--paper-accent);
+  margin: 0 0 1.2cqw;
+}
+.thanks-sub {
+  font-size: 1.65cqw;
+  color: var(--paper-muted);
+  margin: 0;
+  max-width: 74%;
+}
+
+/* ==========================================================================
+   9. FULL-WINDOW DRAG OVERLAY & TOAST
+   ========================================================================== */
+.drag-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(5, 5, 7, 0.65);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  display: none;
+  place-items: center;
+  padding: 24px;
+}
+body.dragging .drag-overlay { display: grid; }
+.drag-ring {
+  width: 100%;
+  max-width: 520px;
+  padding: 52px 34px;
+  border-radius: 30px;
+  border: 2px dashed var(--gold-bright);
+  text-align: center;
+  animation: pulseRing 1.8s ease-in-out infinite;
+}
+@keyframes pulseRing {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.35), var(--glass-shadow); }
+  50% { box-shadow: 0 0 0 14px rgba(212, 175, 55, 0), var(--glass-shadow); }
+}
+.drag-ring h3 {
+  margin: 14px 0 6px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 32px;
+}
+.drag-ring p { margin: 0; color: var(--ink-muted); }
+
+.toast {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 110;
+  padding: 11px 18px;
+  border-radius: var(--radius-pill);
+  font-size: 12.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.3s var(--ease-spring);
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+.toast-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold-bright); }
+
+/* ==========================================================================
+   10. RESPONSIVE ADAPTATION
+   ========================================================================== */
+@media (max-width: 1120px) {
+  .telemetry-pill { display: none; }
+}
+@media (max-width: 920px) {
+  .workspace { flex-direction: column; }
+  .sidebar {
+    width: 100%;
+    position: relative;
+    top: 0;
+    max-height: none;
+  }
+  .sidebar.collapsed { display: none; }
+  .stage { padding-right: 0; }
+  .page-nav { display: none; }
+  .zoom-pill { display: none; }
+}
+@media (max-width: 600px) {
+  .hud-bar { padding: 0 8px 0 12px; gap: 6px; }
+  .brand-sub, .demo-txt { display: none; }
+  .rt-toolbar { overflow-x: auto; justify-content: flex-start; }
+}
+
+/* ==========================================================================
+   11. FLAWLESS A4 LANDSCAPE PRINT / PDF EXPORT
+   ========================================================================== */
+@media print {
+  @page { size: A4 landscape; margin: 0; }
+  html, body {
+    background: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  .hud-bar, .sidebar, .ambient-layer, .rt-toolbar, .rt-popover,
+  .sheet-label, .page-nav, .toast, .empty-hero, .drag-overlay {
+    display: none !important;
+  }
+  .workspace, .stage {
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    min-height: 0 !important;
+    width: 100% !important;
+  }
+  #book {
+    display: block !important;
+    max-width: none !important;
+    width: 100% !important;
+    gap: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .page-wrap {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    animation: none !important;
+  }
+  .page {
+    width: 297mm !important;
+    height: 209.8mm !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    break-after: page;
+    page-break-after: always;
+  }
+  .page-wrap:last-child .page {
+    break-after: auto !important;
+    page-break-after: auto !important;
+  }
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+.orb{animation:none!important;will-change:auto}
+.liquid-glass{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.page-wrap{animation:none}
+#book:not(.fit-cover) .full-bg{object-fit:contain}
+#book .photo-frame.crop-on img{object-fit:cover}
+#book .photo-frame.crop-off img{object-fit:contain}
+.crop-btn{position:absolute;top:6px;right:6px;border:0;border-radius:99px;padding:4px 10px;font:600 11px var(--font-ui);background:#000b;color:#fff;cursor:pointer;opacity:0}
+.photo-frame:hover .crop-btn,.crop-btn:focus{opacity:1}
+@media(hover:none){.crop-btn{opacity:.85}}
+.toc-del{border:0;background:none;color:var(--paper-muted);cursor:pointer;font-size:2cqw}
+@media print{.crop-btn,.toc-del,.toc-add{display:none!important}}
+</style>
+</head>
+<body>
+
+<!-- Organic Drifting Ambient Light Orbs -->
+<div class="ambient-layer" aria-hidden="true">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<!-- FLOATING TOP LIQUID GLASS HUD -->
+<header class="hud-bar liquid-glass sheen-track">
+  <div class="hud-left">
+    <button class="btn btn-icon" id="toggleSidebarBtn" title="Ẩn / Hiện bảng điều khiển" aria-label="Ẩn hiện bảng điều khiển">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
+    </button>
+    <div class="emblem" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M12 3L20 7.5V16.5L12 21L4 16.5V7.5L12 3Z" stroke="#F5D98B" stroke-width="1.6"/>
+        <path d="M12 12L20 7.5M12 12V21M12 12L4 7.5" stroke="#D4AF37" stroke-width="1.3"/>
+      </svg>
+    </div>
+    <div class="brand-meta">
+      <span class="brand-name">Atelier Deck</span>
+      <span class="brand-sub">Hồ Sơ Dự Án</span>
+    </div>
+  </div>
+
+  <div class="hud-center">
+    <div class="telemetry-pill" id="telemetry" hidden>
+      <span class="telemetry-item"><strong id="statRooms">0</strong>không gian</span>
+      <span class="telemetry-sep"></span>
+      <span class="telemetry-item"><strong id="statImgs">0</strong>ảnh</span>
+      <span class="telemetry-sep"></span>
+      <span class="telemetry-item"><strong id="statPages">0</strong>trang A4</span>
+    </div>
+  </div>
+
+  <div class="hud-right">
+    <div class="zoom-pill" role="group" aria-label="Thu phóng">
+      <button class="zoom-btn" id="zoomOut" title="Thu nhỏ">−</button>
+      <span class="zoom-val" id="zoomVal" title="Nhấp để vừa khung">100%</span>
+      <button class="zoom-btn" id="zoomIn" title="Phóng to">+</button>
+    </div>
+
+    <button class="btn btn-icon" id="uiThemeBtn" title="Chuyển giao diện Tối / Sáng" aria-label="Đổi giao diện Sáng Tối">
+      <svg id="icSun" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+      <svg id="icMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+
+    <button class="btn" id="demoBtn" title="Tạo bộ hồ sơ kiến trúc mẫu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l1.9 5.8L20 10.5l-5 3.6L16.8 20 12 16.4 7.2 20 9 14.1 4 10.5l6.1-1.7L12 3z"/></svg>
+      <span class="demo-txt">Dự án mẫu</span>
+    </button>
+
+    <button class="btn btn-gold sheen-track" id="pdfBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      Xuất PDF / In
+    </button>
+  </div>
+</header>
+
+<!-- FLOATING LIQUID GLASS RICH-TEXT TOOLBAR -->
+<div class="rt-toolbar liquid-glass" id="rtToolbar" role="toolbar" aria-label="Định dạng chữ">
+  <button class="rt-btn rt-font-trigger" id="rtFontBtn" title="Kho font Việt hóa">
+    <span id="rtFontLabel">Cormorant Garamond</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </button>
+
+  <span class="rt-sep"></span>
+
+  <button class="rt-btn" data-cmd="bold" title="In đậm (Ctrl+B)"><b>B</b></button>
+  <button class="rt-btn" data-cmd="italic" title="In nghiêng (Ctrl+I)"><i>I</i></button>
+  <button class="rt-btn" data-cmd="underline" title="Gạch chân (Ctrl+U)"><u>U</u></button>
+  <button class="rt-btn" data-cmd="strikeThrough" title="Gạch ngang"><s>S</s></button>
+  <button class="rt-btn" id="rtUpperBtn" title="In hoa toàn bộ">AA</button>
+
+  <span class="rt-sep"></span>
+
+  <button class="rt-btn" id="rtSizeDown" title="Giảm cỡ chữ">A−</button>
+  <button class="rt-btn" id="rtSizeUp" title="Tăng cỡ chữ">A+</button>
+
+  <span class="rt-sep"></span>
+
+  <button class="rt-btn" data-align="left" title="Căn trái">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h12M3 18h16"/></svg>
+  </button>
+  <button class="rt-btn" data-align="center" title="Căn giữa">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M6 12h12M4 18h16"/></svg>
+  </button>
+  <button class="rt-btn" data-align="right" title="Căn phải">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M9 12h12M5 18h16"/></svg>
+  </button>
+
+  <span class="rt-sep"></span>
+
+  <button class="rt-btn" id="rtColorBtn" title="Màu chữ">
+    <span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--gold);border:1.5px solid #fff;"></span>
+  </button>
+  <button class="rt-btn" id="rtResetBtn" title="Xóa định dạng">Tx</button>
+  <button class="rt-btn" id="rtCloseBtn" title="Xong">✓</button>
+</div>
+
+<!-- FONT PICKER POPOVER (KHO FONT VIỆT HÓA + GOOGLE FONTS + LOCAL UPLOAD) -->
+<div class="rt-popover font-popover liquid-glass" id="fontPopover">
+  <input class="glass-input" type="text" id="fontSearch" placeholder="Tìm font Việt hóa...">
+  <div class="font-list" id="fontList"></div>
+  <div class="font-add-box">
+    <div style="font-size:11px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:0.08em;">Tải thêm từ Google Fonts</div>
+    <div class="font-add-row">
+      <input class="glass-input" type="text" id="gfontInput" placeholder="VD: Philosopher, Merriweather...">
+      <button class="btn" id="gfontAddBtn">Thêm</button>
+    </div>
+    <div class="font-chips" id="gfontChips">
+      <button class="font-chip" data-gf="Philosopher">+ Philosopher</button>
+      <button class="font-chip" data-gf="Merriweather">+ Merriweather</button>
+      <button class="font-chip" data-gf="Cinzel">+ Cinzel</button>
+      <button class="font-chip" data-gf="Quicksand">+ Quicksand</button>
+      <button class="font-chip" data-gf="Roboto Slab">+ Roboto Slab</button>
+    </div>
+    <label class="btn file-pick" style="width:100%;margin-top:2px;">
+      Tải font từ máy (.ttf / .otf / .woff2)
+      <input type="file" id="localFontInput" accept=".ttf,.otf,.woff,.woff2">
+    </label>
+  </div>
+</div>
+
+<!-- COLOR SWATCH POPOVER -->
+<div class="rt-popover color-popover liquid-glass" id="colorPopover">
+  <button class="color-dot" data-color="#FFFFFF" style="background:#FFFFFF" title="Trắng tinh"></button>
+  <button class="color-dot" data-color="#F5EFE6" style="background:#F5EFE6" title="Trắng ngà"></button>
+  <button class="color-dot" data-color="#E5C158" style="background:#E5C158" title="Vàng Champagne"></button>
+  <button class="color-dot" data-color="#B88A28" style="background:#B88A28" title="Vàng cổ điển"></button>
+  <button class="color-dot" data-color="#A3A3AD" style="background:#A3A3AD" title="Bạc"></button>
+  <button class="color-dot" data-color="#111114" style="background:#111114" title="Đen Obsidian"></button>
+  <input type="color" id="nativeColor" value="#E5C158" title="Chọn màu tùy chỉnh" style="width:26px;height:26px;border:0;background:transparent;cursor:pointer;">
+</div>
+
+<!-- MAIN WORKSPACE -->
+<div class="workspace">
+  <!-- LEFT FLOATING LIQUID GLASS SIDEBAR -->
+  <aside class="sidebar liquid-glass sheen-track" id="sidebar">
+    <nav class="tab-rail" id="tabRail" role="tablist">
+      <div class="tab-indicator" id="tabIndicator"></div>
+      <button class="tab-btn active" data-tab="project" role="tab">Dự án</button>
+      <button class="tab-btn" data-tab="design" role="tab">Trình bày</button>
+      <button class="tab-btn" data-tab="rooms" role="tab">Không gian <span class="tab-badge" id="roomBadge">0</span></button>
+    </nav>
+
+    <div class="sidebar-scroll">
+      <!-- TAB 1: DỰ ÁN -->
+      <section class="tab-panel active" id="panel-project">
+        <div class="drop-card">
+          <p>Kéo thả thư mục dự án hoặc chọn ảnh trực tiếp từ máy</p>
+          <div class="drop-row">
+            <label class="btn btn-gold file-pick" style="padding:8px 10px;">
+              Chọn thư mục
+              <input type="file" id="dirInput" webkitdirectory>
+            </label>
+            <label class="btn file-pick" style="padding:8px 10px;">
+              Chọn ảnh lẻ
+              <input type="file" id="filesInput" multiple accept="image/*">
+            </label>
+          </div>
+        </div>
+
+        <div class="sec-title">Thông tin dự án</div>
+        <div class="field">
+          <label for="projName">Tên dự án</label>
+          <input class="glass-input" type="text" id="projName" value="Biệt thự Thảo Điền">
+        </div>
+        <div class="field">
+          <label for="projStudio">Đơn vị thiết kế (Studio)</label>
+          <input class="glass-input" type="text" id="projStudio" placeholder="VD: ATELIER AURELIA">
+        </div>
+        <div class="field">
+          <label for="projMeta">Địa điểm / Năm thực hiện</label>
+          <input class="glass-input" type="text" id="projMeta" value="TP. Hồ Chí Minh • 2026" placeholder="Địa điểm & năm">
+        </div>
+
+        <div class="sec-title">Logo thương hiệu</div>
+        <div class="glass-card">
+          <div class="logo-head">
+            <div class="logo-box" id="logoPreview">Trống</div>
+            <label class="btn file-pick" style="flex:1">
+              Tải logo
+              <input type="file" id="logoInput" accept="image/*">
+            </label>
+            <button class="btn btn-icon" id="clearLogoBtn" title="Xóa logo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <div class="slider-row">
+            <span>Cỡ logo</span>
+            <input type="range" id="logoSize" min="6" max="18" value="11">
+            <span id="logoSizeVal">11%</span>
+          </div>
+          <div class="slider-row">
+            <span>Độ mờ</span>
+            <input type="range" id="logoOpacity" min="20" max="100" value="95">
+            <span id="logoOpVal">95%</span>
+          </div>
+          <div class="seg-row cols-3" id="logoPosCtrl">
+            <button class="seg-item active" data-pos="pos-tr">Trên phải</button>
+            <button class="seg-item" data-pos="pos-tl">Trên trái</button>
+            <button class="seg-item" data-pos="pos-br">Dưới phải</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: TRÌNH BÀY -->
+      <section class="tab-panel" id="panel-design">
+        <div class="sec-title">Giấy A4 Kiến trúc</div>
+        <div class="theme-grid" id="paperThemes">
+          <button class="theme-card active" data-paper="paper-obsidian">
+            <div class="theme-swatch sw-obsidian"><i></i><b></b></div>
+            <span class="theme-label">Đen Hoàng Kim</span>
+          </button>
+          <button class="theme-card" data-paper="paper-alabaster">
+            <div class="theme-swatch sw-alabaster"><i></i><b></b></div>
+            <span class="theme-label">Trắng Sứ Tinh Tế</span>
+          </button>
+          <button class="theme-card" data-paper="paper-travertine">
+            <div class="theme-swatch sw-travertine"><i></i><b></b></div>
+            <span class="theme-label">Vàng Kem Đá Vôi</span>
+          </button>
+          <button class="theme-card" data-paper="paper-graphite">
+            <div class="theme-swatch sw-graphite"><i></i><b></b></div>
+            <span class="theme-label">Xám Kiến Trúc</span>
+          </button>
+        </div>
+
+        <div class="sec-title">Cặp Font Toàn Cục</div>
+        <div class="field">
+          <label for="globalHeadingFont">Font Tiêu đề</label>
+          <select class="glass-select" id="globalHeadingFont"></select>
+        </div>
+        <div class="field">
+          <label for="globalBodyFont">Font Nội dung</label>
+          <select class="glass-select" id="globalBodyFont"></select>
+        </div>
+
+        <div class="sec-title">Số ảnh mỗi trang</div>
+        <div class="layout-grid" id="perGrid">
+          <button class="layout-btn" data-per="1"><div class="mini-boxes mb-1"><span></span></div>1</button>
+          <button class="layout-btn active" data-per="2"><div class="mini-boxes mb-2"><span></span><span></span></div>2</button>
+          <button class="layout-btn" data-per="3"><div class="mini-boxes mb-3"><span></span><span></span><span></span></div>3</button>
+          <button class="layout-btn" data-per="4"><div class="mini-boxes mb-4"><span></span><span></span><span></span><span></span></div>4</button>
+          <button class="layout-btn" data-per="6"><div class="mini-boxes mb-6"><span></span><span></span><span></span><span></span><span></span><span></span></div>6</button>
+        </div>
+
+        <div class="sec-title">Hiển thị hình ảnh</div>
+        <div class="toggle-list">
+          <label class="toggle-row">
+            <span>Crop ảnh cho đầy khung</span>
+            <span class="switch"><input type="checkbox" id="optCrop"><span class="switch-track"></span></span>
+          </label>
+          <label class="toggle-row">
+            <span>Bo góc nhẹ cho ảnh</span>
+            <span class="switch"><input type="checkbox" id="optRadius" checked><span class="switch-track"></span></span>
+          </label>
+          <label class="toggle-row">
+            <span>Chú thích ảnh (sửa trực tiếp)</span>
+            <span class="switch"><input type="checkbox" id="optCaptions" checked><span class="switch-track"></span></span>
+          </label>
+        </div>
+
+        <div class="sec-title">Cấu trúc hồ sơ</div>
+        <div class="toggle-list">
+          <label class="toggle-row"><span>Trang bìa</span><span class="switch"><input type="checkbox" id="optCover" checked><span class="switch-track"></span></span></label>
+          <label class="toggle-row"><span>Mục lục</span><span class="switch"><input type="checkbox" id="optToc" checked><span class="switch-track"></span></span></label>
+          <label class="toggle-row"><span>Trang ngăn từng phòng</span><span class="switch"><input type="checkbox" id="optDivider" checked><span class="switch-track"></span></span></label>
+          <label class="toggle-row"><span>Trang cảm ơn</span><span class="switch"><input type="checkbox" id="optThanks" checked><span class="switch-track"></span></span></label>
+          <label class="toggle-row"><span>Số trang & chân trang</span><span class="switch"><input type="checkbox" id="optFooter" checked><span class="switch-track"></span></span></label>
+        </div>
+      </section>
+
+      <!-- TAB 3: KHÔNG GIAN -->
+      <section class="tab-panel" id="panel-rooms">
+        <button class="btn" id="addRoomBtn" style="width:100%">+ Thêm không gian mới</button>
+        <div class="room-list" id="roomList"></div>
+        <button class="btn" id="clearAllBtn" style="width:100%;color:#FF7B7B;" hidden>Xóa toàn bộ dự án</button>
+      </section>
+    </div>
+  </aside>
+
+  <!-- RIGHT MAIN PREVIEW STAGE -->
+  <main class="stage">
+    <div class="empty-hero liquid-glass sheen-track" id="emptyHero">
+      <div class="empty-emblem">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/>
+          <path d="M12 11v6m-3-3l3-3 3 3"/>
+        </svg>
+      </div>
+      <h2>Kéo thả thư mục dự án vào đây</h2>
+      <p>Tự động phân nhóm từng không gian, dàn trang chuẩn A4 ngang với typography kiến trúc và thanh định dạng chữ Việt hóa nổi.</p>
+      <div class="path-pill">Dự án / Phòng Khách / 01.jpg</div>
+      <div class="empty-btns">
+        <label class="btn btn-gold sheen-track file-pick">
+          Chọn thư mục dự án
+          <input type="file" id="emptyDirInput" webkitdirectory>
+        </label>
+        <label class="btn file-pick">
+          Chọn ảnh lẻ
+          <input type="file" id="emptyFilesInput" multiple accept="image/*">
+        </label>
+        <button class="btn" id="emptyDemoBtn">Mở dự án mẫu</button>
+      </div>
+    </div>
+
+    <div id="book" class="paper-obsidian"></div>
+  </main>
+</div>
+
+<!-- FLOATING RIGHT QUICK PAGE NAVIGATOR -->
+<nav class="page-nav liquid-glass" id="pageNav" aria-label="Điều hướng nhanh" hidden></nav>
+
+<!-- FULL-WINDOW DRAG OVERLAY -->
+<div class="drag-overlay" id="dragOverlay">
+  <div class="drag-ring liquid-glass">
+    <div class="empty-emblem" style="margin:0 auto;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 16V4m-5 5l5-5 5 5M4 20h16"/></svg>
+    </div>
+    <h3>Thả thư mục hoặc ảnh vào đây</h3>
+    <p>Hệ thống tự động gom nhóm theo từng phòng và dàn trang A4</p>
+  </div>
+</div>
+
+<!-- LIQUID GLASS TOAST -->
+<div class="toast liquid-glass" id="toast" role="status">
+  <span class="toast-dot"></span>
+  <span id="toastMsg">Đã cập nhật</span>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+
+  /* ========================================================================
+     1. VIETNAMESE FONT REGISTRY
+     ======================================================================== */
+  const fontRegistry = [
+    { name: 'Cormorant Garamond', cat: 'Serif Sang Trọng' },
+    { name: 'Playfair Display', cat: 'Serif Sang Trọng' },
+    { name: 'Lora', cat: 'Serif Sang Trọng' },
+    { name: 'Newsreader', cat: 'Serif Sang Trọng' },
+    { name: 'Prata', cat: 'Serif Sang Trọng' },
+    { name: 'Fraunces', cat: 'Serif Sang Trọng' },
+    { name: 'Be Vietnam Pro', cat: 'Sans-Serif Kiến Trúc' },
+    { name: 'Inter', cat: 'Sans-Serif Kiến Trúc' },
+    { name: 'Plus Jakarta Sans', cat: 'Sans-Serif Kiến Trúc' },
+    { name: 'Manrope', cat: 'Sans-Serif Kiến Trúc' },
+    { name: 'Montserrat', cat: 'Sans-Serif Kiến Trúc' },
+    { name: 'Space Grotesk', cat: 'Sans-Serif Kiến Trúc' },
+    { name: 'Lexend', cat: 'Sans-Serif Kiến Trúc' },
+    { name: 'Oswald', cat: 'Nghệ Thuật & Display' },
+    { name: 'Dancing Script', cat: 'Nghệ Thuật & Display' },
+    { name: 'Great Vibes', cat: 'Nghệ Thuật & Display' },
+    { name: 'JetBrains Mono', cat: 'Kỹ Thuật (Mono)' }
+  ];
+
+  /* ========================================================================
+     2. APPLICATION STATE & EDIT PERSISTENCE
+     ======================================================================== */
+  const state = {
+    rooms: [], // [{ id, name, visible, dividerIndex, imgs: [{ id, url, isObjectUrl }] }]
+    projectCover: null, // { roomId, imgId }
+    expandedRoomId: null,
+    logoUrl: '',
+    logoIsObjectUrl: false,
+    logoSize: 11,
+    logoOpacity: 95,
+    logoPos: 'pos-tr',
+    paperTheme: 'paper-obsidian',
+    headingFont: 'Cormorant Garamond',
+    bodyFont: 'Be Vietnam Pro',
+    perPage: 2,
+    fitMode: 'contain',
+    imgRadius: true,
+    showCaptions: true,
+    zoomPct: 100,
+    options: { cover: true, toc: true, divider: true, thanks: true, footer: true },
+    tocExtra: [],
+    isDemo: false,
+    edits: {} // { [key]: { html, style: { fontFamily, fontSize, textAlign, textTransform, color } } }
+  };
+
+  let uid = 1;
+  let toastTimer = null;
+  let activeEditable = null;
+  let savedRange = null;
+
+  function showToast(msg) {
+    $('toastMsg').textContent = msg;
+    $('toast').classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => $('toast').classList.remove('show'), 2600);
+  }
+
+  function el(tag, cls, text) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = text;
+    return n;
+  }
+
+  const pad2 = (n) => String(n).padStart(2, '0');
+
+  /* ========================================================================
+     3. POINTER-TRACKED SPECULAR SHEEN & SLIDING TAB INDICATOR
+     ======================================================================== */
+  function attachSheenListeners() {
+    document.querySelectorAll('.sheen-track').forEach((node) => {
+      node.addEventListener('pointermove', (e) => {
+        const rect = node.getBoundingClientRect();
+        node.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        node.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      });
+    });
+  }
+
+  function updateTabIndicator() {
+    const active = document.querySelector('.tab-btn.active');
+    const ind = $('tabIndicator');
+    if (!active || !ind) return;
+    ind.style.width = `${active.offsetWidth}px`;
+    ind.style.transform = `translateX(${active.offsetLeft - 4}px)`;
+  }
+
+  /* ========================================================================
+     4. EDITABLE TEXT BINDING & PERSISTENCE
+     ======================================================================== */
+  function makeEditable(node, editKey, defaultText) {
+    node.contentEditable = 'true';
+    node.dataset.editKey = editKey;
+    node.title = 'Nhấp để chỉnh sửa • Mở thanh định dạng';
+
+    const saved = state.edits[editKey];
+    if (saved) {
+      node.innerHTML = saved.html;
+      if (saved.style) {
+        Object.entries(saved.style).forEach(([k, v]) => {
+          if (v) node.style[k] = v;
+        });
+      }
+    } else {
+      node.textContent = defaultText;
+    }
+
+    node.addEventListener('input', () => saveEditableState(node));
+    node.addEventListener('focus', () => openRichToolbar(node));
+    node.addEventListener('mouseup', () => saveSelection());
+    node.addEventListener('keyup', () => saveSelection());
+    return node;
+  }
+
+  function saveEditableState(node) {
+    if (!node || !node.dataset.editKey) return;
+    state.edits[node.dataset.editKey] = {
+      html: node.innerHTML,
+      style: {
+        fontFamily: node.style.fontFamily || '',
+        fontSize: node.style.fontSize || '',
+        textAlign: node.style.textAlign || '',
+        textTransform: node.style.textTransform || '',
+        color: node.style.color || ''
+      }
+    };
+  }
+
+  function saveSelection() {
+    const sel = window.getSelection();
+    if (sel && sel.rangeCount > 0) {
+      const r = sel.getRangeAt(0);
+      if (activeEditable && activeEditable.contains(r.commonAncestorContainer)) {
+        savedRange = r.cloneRange();
+      }
+    }
+  }
+
+  function restoreSelection() {
+    if (!savedRange) return;
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(savedRange);
+  }
+
+  /* ========================================================================
+     5. FLOATING RICH-TEXT TOOLBAR & FONT LIBRARY LOGIC
+     ======================================================================== */
+  function openRichToolbar(node) {
+    activeEditable = node;
+    $('rtToolbar').classList.add('visible');
+    const computedFont = (node.style.fontFamily || getComputedStyle(node).fontFamily || '')
+      .split(',')[0].replace(/['"]/g, '').trim();
+    $('rtFontLabel').textContent = computedFont || state.bodyFont;
+    saveSelection();
+  }
+
+  function closeRichToolbar() {
+    $('rtToolbar').classList.remove('visible');
+    $('fontPopover').classList.remove('open');
+    $('colorPopover').classList.remove('open');
+    activeEditable = null;
+  }
+
+  function populateFontSelectors() {
+    // Global heading & body selects
+    const hSel = $('globalHeadingFont');
+    const bSel = $('globalBodyFont');
+    [hSel, bSel].forEach((sel) => {
+      sel.textContent = '';
+      fontRegistry.forEach((f) => {
+        const opt = el('option', '', f.name);
+        opt.value = f.name;
+        sel.append(opt);
+      });
+    });
+    hSel.value = state.headingFont;
+    bSel.value = state.bodyFont;
+
+    renderFontPopoverList('');
+  }
+
+  function renderFontPopoverList(query) {
+    const list = $('fontList');
+    list.textContent = '';
+    const q = query.trim().toLowerCase();
+    const groups = new Map();
+
+    fontRegistry.forEach((f) => {
+      if (q && !f.name.toLowerCase().includes(q) && !f.cat.toLowerCase().includes(q)) return;
+      if (!groups.has(f.cat)) groups.set(f.cat, []);
+      groups.get(f.cat).push(f);
+    });
+
+    groups.forEach((items, cat) => {
+      list.append(el('div', 'font-cat', cat));
+      items.forEach((f) => {
+        const btn = el('button', 'font-item');
+        btn.type = 'button';
+        btn.style.fontFamily = `'${f.name}', sans-serif`;
+        btn.innerHTML = `<span>${f.name}</span><small>Tiếng Việt</small>`;
+        btn.onmousedown = (e) => e.preventDefault();
+        btn.onclick = () => {
+          applyFontToActive(f.name);
+          $('fontPopover').classList.remove('open');
+        };
+        list.append(btn);
+      });
+    });
+  }
+
+  function applyFontToActive(fontName) {
+    if (!activeEditable) return;
+    restoreSelection();
+    const sel = window.getSelection();
+    if (sel && !sel.isCollapsed && activeEditable.contains(sel.anchorNode)) {
+      document.execCommand('fontName', false, fontName);
+    } else {
+      activeEditable.style.fontFamily = `'${fontName}', sans-serif`;
+    }
+    $('rtFontLabel').textContent = fontName;
+    saveEditableState(activeEditable);
+    showToast(`Đã áp dụng font ${fontName}`);
+  }
+
+  function addGoogleFont(rawName) {
+    const name = rawName.trim();
+    if (!name) return;
+    if (!fontRegistry.some((f) => f.name.toLowerCase() === name.toLowerCase())) {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(name)}:ital,wght@0,400;0,600;0,700;1,400&display=swap`;
+      document.head.append(link);
+      fontRegistry.unshift({ name, cat: 'Google Fonts Đã Thêm' });
+      populateFontSelectors();
+    }
+    if (activeEditable) applyFontToActive(name);
+    else showToast(`Đã thêm font ${name} vào thư viện`);
+    $('gfontInput').value = '';
+  }
+
+  async function addLocalFontFile(file) {
+    if (!file) return;
+    const cleanName = file.name.replace(/\.(ttf|otf|woff2?)$/i, '').replace(/[_-]+/g, ' ').trim() || 'Font Tùy Chỉnh';
+    try {
+      const buf = await file.arrayBuffer();
+      const face = new FontFace(cleanName, buf);
+      await face.load();
+      document.fonts.add(face);
+      if (!fontRegistry.some((f) => f.name === cleanName)) {
+        fontRegistry.unshift({ name: cleanName, cat: 'Font Tải Từ Máy' });
+        populateFontSelectors();
+      }
+      if (activeEditable) applyFontToActive(cleanName);
+      showToast(`Đã nạp font cục bộ: ${cleanName}`);
+    } catch {
+      showToast('Không thể đọc tệp font này');
+    }
+  }
+
+  /* ========================================================================
+     6. RENDER A4 LANDSCAPE BOOK
+     ======================================================================== */
+  function getProjectCoverImg(visibleRooms) {
+    if (state.projectCover) {
+      const r = visibleRooms.find((x) => x.id === state.projectCover.roomId);
+      if (r) {
+        const im = r.imgs.find((x) => x.id === state.projectCover.imgId);
+        if (im) return im;
+      }
+    }
+    return visibleRooms[0].imgs[0];
+  }
+
+  function renderBook() {
+    const book = $('book');
+    book.textContent = '';
+
+    const visibleRooms = state.rooms.filter((r) => r.visible && r.imgs.length > 0);
+    const hasData = visibleRooms.length > 0;
+
+    $('emptyHero').hidden = hasData;
+    $('telemetry').hidden = !hasData;
+    $('pageNav').hidden = !hasData;
+    $('clearAllBtn').hidden = state.rooms.length === 0;
+    $('roomBadge').textContent = state.rooms.length;
+
+    if (!hasData) return;
+
+    book.className = state.paperTheme;
+    if (state.fitMode === 'cover') book.classList.add('fit-cover');
+    book.style.maxWidth = `${Math.round(1060 * (state.zoomPct / 100))}px`;
+    book.style.setProperty('--deck-heading-font', `'${state.headingFont}', Georgia, serif`);
+    book.style.setProperty('--deck-body-font', `'${state.bodyFont}', sans-serif`);
+    book.style.setProperty('--logo-w', `${state.logoSize}cqw`);
+    book.style.setProperty('--logo-op', String(state.logoOpacity / 100));
+    book.style.setProperty('--img-radius', state.imgRadius ? '0.45cqw' : '0');
+
+    const projName = $('projName').value.trim() || 'Hồ sơ dự án';
+    const projStudio = $('projStudio').value.trim();
+    const projMeta = $('projMeta').value.trim();
+    const per = state.perPage;
+
+    const pagesQueue = [];
+    const navAnchors = [];
+
+    const createPage = (label, anchorId, navTitle) => {
+      const wrap = el('div', 'page-wrap');
+      if (anchorId) {
+        wrap.id = anchorId;
+        navAnchors.push({ id: anchorId, label: navTitle || label });
+      }
+      const lbl = el('div', 'sheet-label');
+      const numB = el('b', '', '');
+      const txtS = el('span', '', `· ${label}`);
+      lbl.append(numB, txtS);
+
+      const page = el('section', 'page');
+      if (state.logoUrl) {
+        const lg = el('img', `page-logo ${state.logoPos}`);
+        lg.src = state.logoUrl;
+        lg.alt = 'Logo';
+        page.append(lg);
+      }
+
+      wrap.append(lbl, page);
+      pagesQueue.push({ wrap, page, numB });
+      return page;
+    };
+
+    // 1. COVER
+    if (state.options.cover) {
+      const coverImg = getProjectCoverImg(visibleRooms);
+      const p = createPage('Bìa dự án', 'sec-cover', 'Bìa dự án');
+      const bg = el('img', 'full-bg');
+      bg.src = coverImg.url;
+      p.append(bg);
+
+      const scrim = el('div', 'editorial-scrim');
+      scrim.append(el('div', 'gold-hairline'));
+      scrim.append(makeEditable(el('h2', 'deck-h1'), 'cover-title', projName));
+      scrim.append(makeEditable(el('p', 'deck-sub'), 'cover-sub', projMeta || 'Hồ sơ thiết kế kiến trúc & nội thất'));
+      if (projStudio) {
+        scrim.append(makeEditable(el('p', 'deck-meta'), 'cover-studio', projStudio));
+      }
+      p.append(scrim);
+    }
+
+    // 2. TABLE OF CONTENTS (tự sang trang, thêm dòng tùy ý)
+    if (state.options.toc) {
+      const rows = visibleRooms.map((r) => ({ room: r }))
+        .concat(state.tocExtra.map((x) => ({ extra: x })));
+      const PER = 7;
+      const total = Math.ceil(rows.length / PER);
+      for (let n = 0; n < total; n++) {
+        const p = createPage(total > 1 ? `Mục lục (${n + 1}/${total})` : 'Mục lục', n ? null : 'sec-toc', 'Mục lục');
+        const wrap = el('div', 'toc-wrap');
+        const left = el('div', 'toc-left');
+        left.append(el('div', 'gold-hairline'), el('div', 'toc-kicker', 'Nội dung hồ sơ'),
+          makeEditable(el('h2', 'toc-title'), 'toc-title', 'Mục lục'),
+          makeEditable(el('p', 'toc-proj'), 'toc-proj', projName));
+        const items = el('div', 'toc-items');
+        rows.slice(n * PER, (n + 1) * PER).forEach((item, i) => {
+          const row = el('div', 'toc-row');
+          row.append(el('span', 'toc-num', pad2(n * PER + i + 1)));
+          if (item.room) {
+            const r = item.room;
+            const name = makeEditable(el('span', 'toc-name'), `toc-room-${r.id}`, r.name);
+            name.textContent = r.name;
+            name.addEventListener('blur', () => {
+              const v = name.textContent.trim();
+              if (!v || v === r.name) return;
+              r.name = v;
+              delete state.edits[`room-${r.id}-title`];
+              const t = document.querySelector(`[data-edit-key="room-${r.id}-title"]`);
+              if (t) t.textContent = v;
+              renderRooms();
+            });
+            row.append(name, el('span', 'toc-cnt', `${r.imgs.length} góc nhìn`));
+          } else {
+            const x = item.extra;
+            const del = el('button', 'toc-del', '×');
+            del.title = 'Xóa dòng này';
+            del.onclick = () => { state.tocExtra = state.tocExtra.filter((y) => y !== x); renderBook(); };
+            row.append(makeEditable(el('span', 'toc-name'), `toc-x-${x.id}`, 'Mục mới'),
+              makeEditable(el('span', 'toc-cnt'), `toc-xn-${x.id}`, 'Ghi chú'), del);
+          }
+          items.append(row);
+        });
+        wrap.append(left, items);
+        p.append(wrap);
+      }
+      const add = el('button', 'btn toc-add', '+ Thêm dòng mục lục');
+      add.onclick = () => { state.tocExtra.push({ id: uid++ }); renderBook(); };
+      pagesQueue[pagesQueue.length - 1].wrap.append(add);
+    }
+
+    // 3. ROOMS
+    visibleRooms.forEach((room, rIdx) => {
+      const roomAnchor = `sec-room-${room.id}`;
+      if (state.options.divider) {
+        const divImg = room.imgs[room.dividerIndex] || room.imgs[0];
+        const p = createPage(`${room.name} — Mở đầu`, roomAnchor, room.name);
+        const bg = el('img', 'full-bg');
+        bg.src = divImg.url;
+        p.append(bg);
+
+        const scrim = el('div', 'editorial-scrim');
+        scrim.append(el('div', 'divider-index', pad2(rIdx + 1)));
+        scrim.append(el('div', 'gold-hairline'));
+        scrim.append(makeEditable(el('h2', 'deck-h1'), `room-${room.id}-title`, room.name));
+        scrim.append(makeEditable(el('p', 'deck-sub'), `room-${room.id}-sub`, `${room.imgs.length} góc nhìn thiết kế`));
+        p.append(scrim);
+      }
+
+      const totalRoomPages = Math.ceil(room.imgs.length / per);
+      for (let i = 0; i < room.imgs.length; i += per) {
+        const chunk = room.imgs.slice(i, i + per);
+        const pageIdx = Math.floor(i / per) + 1;
+        const anchor = !state.options.divider && i === 0 ? roomAnchor : null;
+        const p = createPage(`${room.name} (${pageIdx}/${totalRoomPages})`, anchor, room.name);
+
+        const gridCls = chunk.length === 1 ? 'pg-1' : chunk.length === 2 ? 'pg-2' : chunk.length === 3 ? 'pg-3' : chunk.length <= 4 ? 'pg-4' : 'pg-6';
+        const grid = el('div', `photo-grid ${gridCls}${state.options.footer ? '' : ' no-foot'}`);
+
+        chunk.forEach((im, idx) => {
+          const cell = el('div', 'photo-cell');
+          const frame = el('div', 'photo-frame');
+          const img = el('img');
+          img.src = im.url;
+          img.alt = room.name;
+          frame.append(img);
+          const on = im.crop ?? (state.fitMode === 'cover');
+          frame.classList.add(on ? 'crop-on' : 'crop-off');
+          const cb = el('button', 'crop-btn', on ? 'Bỏ crop' : 'Crop');
+          cb.onclick = () => { im.crop = !on; renderBook(); };
+          frame.append(cb);
+          cell.append(frame);
+
+          if (state.showCaptions) {
+            const cap = makeEditable(el('div', 'photo-caption'), `caption-${im.id}`, `${room.name} — Góc nhìn ${pad2(i + idx + 1)}`);
+            cell.append(cap);
+          }
+          grid.append(cell);
+        });
+        p.append(grid);
+
+        if (state.options.footer) {
+          const foot = el('div', 'page-foot');
+          foot.append(el('span', '', `${projName}  •  ${room.name}`));
+          foot.append(el('span', 'page-foot-num', ''));
+          p.append(foot);
+        }
+      }
+    });
+
+    // 4. THANK YOU
+    if (state.options.thanks) {
+      const p = createPage('Trang cảm ơn', 'sec-thanks', 'Cảm ơn');
+      const wrap = el('div', 'thanks-wrap');
+      wrap.append(el('div', 'gold-hairline'));
+      wrap.append(makeEditable(el('h2', 'thanks-h'), 'thanks-title', 'Cảm ơn quý khách'));
+      if (projStudio) {
+        wrap.append(makeEditable(el('p', 'thanks-studio'), 'thanks-studio', projStudio));
+      }
+      wrap.append(makeEditable(el('p', 'thanks-sub'), 'thanks-sub', 'Rất hân hạnh được đồng hành kiến tạo không gian sống đẳng cấp cùng quý khách.'));
+      p.append(wrap);
+    }
+
+    // Finalize numbering & staggered animation
+    const totalPages = pagesQueue.length;
+    pagesQueue.forEach((item, idx) => {
+      const n = pad2(idx + 1);
+      item.numB.textContent = n;
+      item.wrap.style.animationDelay = `${Math.min(idx * 45, 360)}ms`;
+      const fNum = item.page.querySelector('.page-foot-num');
+      if (fNum) fNum.textContent = `${n} / ${pad2(totalPages)}`;
+      book.append(item.wrap);
+    });
+
+    // Quick Page Navigator
+    const nav = $('pageNav');
+    nav.textContent = '';
+    navAnchors.forEach((a) => {
+      const dot = el('button', 'nav-dot');
+      dot.dataset.label = a.label;
+      dot.setAttribute('aria-label', a.label);
+      dot.onclick = () => {
+        const target = document.getElementById(a.id);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      };
+      nav.append(dot);
+    });
+
+    // Telemetry
+    $('statRooms').textContent = visibleRooms.length;
+    $('statImgs').textContent = visibleRooms.reduce((s, r) => s + r.imgs.length, 0);
+    $('statPages').textContent = totalPages;
+  }
+
+  /* ========================================================================
+     7. ROOM & PHOTO MANAGER
+     ======================================================================== */
+  function renderRooms() {
+    const list = $('roomList');
+    list.textContent = '';
+
+    if (!state.rooms.length) {
+      const p = el('p', '', 'Chưa có không gian nào. Hãy kéo thả thư mục hoặc mở Dự án mẫu.');
+      p.style.cssText = 'font-size:12px;color:var(--ink-soft);text-align:center;margin:14px 0;';
+      list.append(p);
+      return;
+    }
+
+    state.rooms.forEach((room, idx) => {
+      const card = el('div', `room-card${room.visible ? '' : ' hidden-room'}${state.expandedRoomId === room.id ? ' expanded' : ''}`);
+      const head = el('div', 'room-head');
+
+      const inp = el('input', 'room-input');
+      inp.type = 'text';
+      inp.value = room.name;
+      inp.onchange = () => {
+        room.name = inp.value.trim() || 'Không gian';
+        renderBook();
+      };
+
+      const pill = el('span', 'room-pill', `${room.imgs.length}`);
+      pill.title = 'Mở rộng ảnh';
+      pill.onclick = () => {
+        state.expandedRoomId = state.expandedRoomId === room.id ? null : room.id;
+        renderRooms();
+      };
+
+      const up = el('button', 'mini-ic');
+      up.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg>';
+      up.onclick = () => moveRoom(idx, -1);
+
+      const dn = el('button', 'mini-ic');
+      dn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>';
+      dn.onclick = () => moveRoom(idx, 1);
+
+      const eye = el('button', 'mini-ic');
+      eye.innerHTML = room.visible
+        ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>'
+        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M1 1l22 22"/></svg>';
+      eye.onclick = () => { room.visible = !room.visible; renderBook(); renderRooms(); };
+
+      const del = el('button', 'mini-ic danger');
+      del.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2m-9 0l1 14h8l1-14"/></svg>';
+      del.onclick = () => {
+        if (!confirm(`Xóa không gian "${room.name}"?`)) return;
+        room.imgs.forEach((im) => { if (im.isObjectUrl) URL.revokeObjectURL(im.url); });
+        state.rooms.splice(idx, 1);
+        renderBook();
+        renderRooms();
+        showToast(`Đã xóa ${room.name}`);
+      };
+
+      head.append(inp, pill, up, dn, eye, del);
+      card.append(head);
+
+      // Drawer with thumbnails + Add photo button
+      const drawer = el('div', 'room-drawer');
+      const grid = el('div', 'thumb-grid');
+      room.imgs.forEach((im, imIdx) => {
+        const box = el('div', `thumb-box${room.dividerIndex === imIdx ? ' is-divider' : ''}`);
+        const img = el('img');
+        img.src = im.url;
+        const ov = el('div', 'thumb-ov');
+
+        const top = el('div', 'thumb-top');
+        const covBtn = el('button', 't-btn', 'Bìa');
+        covBtn.title = 'Đặt làm bìa dự án';
+        covBtn.onclick = () => { state.projectCover = { roomId: room.id, imgId: im.id }; renderBook(); showToast('Đã đặt làm ảnh bìa dự án'); };
+
+        const divBtn = el('button', 't-btn', 'Nền');
+        divBtn.title = 'Đặt làm nền trang ngăn phòng';
+        divBtn.onclick = () => { room.dividerIndex = imIdx; renderBook(); renderRooms(); showToast(`Đã đặt nền cho ${room.name}`); };
+        top.append(covBtn, divBtn);
+
+        const bot = el('div', 'thumb-bot');
+        const divider = room.imgs[room.dividerIndex];
+        const keepDivider = () => { room.dividerIndex = Math.max(0, room.imgs.indexOf(divider)); renderBook(); renderRooms(); };
+        const mvL = el('button', 't-btn', '←');
+        mvL.onclick = () => { if (imIdx > 0) { const [x] = room.imgs.splice(imIdx, 1); room.imgs.splice(imIdx - 1, 0, x); keepDivider(); } };
+        const mvR = el('button', 't-btn', '→');
+        mvR.onclick = () => { if (imIdx < room.imgs.length - 1) { const [x] = room.imgs.splice(imIdx, 1); room.imgs.splice(imIdx + 1, 0, x); keepDivider(); } };
+        const rm = el('button', 't-btn del', '×');
+        rm.onclick = () => {
+          if (im.isObjectUrl) URL.revokeObjectURL(im.url);
+          room.imgs.splice(imIdx, 1);
+          keepDivider();
+        };
+        bot.append(mvL, mvR, rm);
+
+        ov.append(top, bot);
+        box.append(img, ov);
+        grid.append(box);
+      });
+
+      const addLabel = el('label', 'btn file-pick');
+      addLabel.style.cssText = 'width:100%;padding:6px 10px;font-size:11.5px;';
+      addLabel.textContent = '+ Thêm ảnh vào phòng này';
+      const addInp = el('input');
+      addInp.type = 'file';
+      addInp.multiple = true;
+      addInp.accept = 'image/*';
+      addInp.onchange = (e) => {
+        const files = [...e.target.files].filter((f) => /\.(jpe?g|png|webp|avif)$/i.test(f.name));
+        files.forEach((f) => room.imgs.push({ id: uid++, url: URL.createObjectURL(f), isObjectUrl: true }));
+        renderBook();
+        renderRooms();
+        showToast(`Đã thêm ${files.length} ảnh vào ${room.name}`);
+      };
+      addLabel.append(addInp);
+
+      drawer.append(grid, addLabel);
+      card.append(drawer);
+      list.append(card);
+    });
+  }
+
+  function moveRoom(idx, delta) {
+    const t = idx + delta;
+    if (t < 0 || t >= state.rooms.length) return;
+    const [m] = state.rooms.splice(idx, 1);
+    state.rooms.splice(t, 0, m);
+    renderBook();
+    renderRooms();
+  }
+
+  /* ========================================================================
+     8. FILE LOADING & RECURSIVE FOLDER WALK
+     ======================================================================== */
+  function revokeAll() {
+    state.rooms.forEach((r) => r.imgs.forEach((im) => { if (im.isObjectUrl) URL.revokeObjectURL(im.url); }));
+  }
+
+  function loadFiles(list) {
+    const files = [...list]
+      .filter((f) => /\.(jpe?g|png|webp|avif)$/i.test(f.name))
+      .sort((a, b) => (a.path || a.webkitRelativePath || a.name).localeCompare(b.path || b.webkitRelativePath || b.name, 'vi', { numeric: true }));
+
+    if (!files.length) {
+      showToast('Không tìm thấy ảnh JPG, PNG, WEBP hoặc AVIF');
+      return;
+    }
+
+    if (state.isDemo) {
+      state.rooms = []; state.edits = {}; state.tocExtra = []; state.projectCover = null;
+      state.logoUrl = ''; $('logoPreview').textContent = 'Trống';
+      state.isDemo = false;
+    }
+    const map = new Map();
+    files.forEach((f) => {
+      const parts = (f.path || f.webkitRelativePath || '').split('/').filter(Boolean);
+      const rName = parts.length >= 2 ? parts[parts.length - 2] : 'Không gian chung';
+      if (!map.has(rName)) map.set(rName, []);
+      map.get(rName).push({ id: uid++, url: URL.createObjectURL(f), isObjectUrl: true });
+    });
+
+    map.forEach((imgs, name) => {
+      const found = state.rooms.find((r) => r.name === name);
+      if (found) found.imgs.push(...imgs);
+      else state.rooms.push({ id: uid++, name, visible: true, dividerIndex: 0, imgs });
+    });
+    state.expandedRoomId = state.expandedRoomId || state.rooms[0]?.id || null;
+    renderBook();
+    renderRooms();
+    showToast(`Đã nạp ${files.length} ảnh trong ${state.rooms.length} không gian`);
+  }
+
+  async function walkEntry(entry, path, out) {
+    if (entry.isFile) {
+      const f = await new Promise((ok, no) => entry.file(ok, no));
+      f.path = path + f.name;
+      out.push(f);
+      return;
+    }
+    if (entry.isDirectory) {
+      const reader = entry.createReader();
+      let batch;
+      do {
+        batch = await new Promise((ok, no) => reader.readEntries(ok, no));
+        for (const c of batch) await walkEntry(c, path + entry.name + '/', out);
+      } while (batch.length);
+    }
+  }
+
+  /* ========================================================================
+     9. HIGH-AESTHETIC PROCEDURAL ARCHITECTURAL DEMO (10 ARTWORKS + LOGO)
+     ======================================================================== */
+  function makeEditorialArt(roomTitle, mood, p) {
+    const c = document.createElement('canvas');
+    c.width = 1400;
+    c.height = 933;
+    const ctx = c.getContext('2d');
+
+    // Deep atmospheric wall gradient
+    const g = ctx.createLinearGradient(0, 0, 1400, 933);
+    g.addColorStop(0, p.bg1);
+    g.addColorStop(1, p.bg2);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 1400, 933);
+
+    // Subtle marble veining / plaster texture
+    ctx.strokeStyle = 'rgba(255,255,255,0.035)';
+    ctx.lineWidth = 2;
+    for (let i = 0; i < 12; i++) {
+      ctx.beginPath();
+      ctx.moveTo(i * 130, 0);
+      ctx.bezierCurveTo(i * 110 + 90, 320, i * 140 - 60, 620, i * 120 + 40, 933);
+      ctx.stroke();
+    }
+
+    // Warm sunlit architectural beam
+    const beam = ctx.createLinearGradient(200, 0, 900, 900);
+    beam.addColorStop(0, p.light);
+    beam.addColorStop(1, 'rgba(212,175,55,0)');
+    ctx.fillStyle = beam;
+    ctx.beginPath();
+    ctx.moveTo(260, 0);
+    ctx.lineTo(860, 0);
+    ctx.lineTo(640, 933);
+    ctx.lineTo(60, 933);
+    ctx.closePath();
+    ctx.fill();
+
+    // Travertine / dark wood floor plane
+    ctx.fillStyle = p.floor;
+    ctx.fillRect(0, 645, 1400, 288);
+
+    // Architectural arch & fluted wall panel
+    ctx.fillStyle = p.arch;
+    ctx.beginPath();
+    ctx.roundRect(140, 130, 440, 515, [220, 220, 0, 0]);
+    ctx.fill();
+
+    // Brass pendant chandelier
+    ctx.strokeStyle = '#D4AF37';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(960, 0); ctx.lineTo(960, 260);
+    ctx.moveTo(1060, 0); ctx.lineTo(1060, 310);
+    ctx.stroke();
+
+    const glow = ctx.createRadialGradient(960, 275, 4, 960, 275, 95);
+    glow.addColorStop(0, 'rgba(245, 217, 139, 0.95)');
+    glow.addColorStop(0.35, 'rgba(212, 175, 55, 0.28)');
+    glow.addColorStop(1, 'rgba(212, 175, 55, 0)');
+    ctx.fillStyle = glow;
+    ctx.beginPath(); ctx.arc(960, 275, 95, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = '#F5D98B';
+    ctx.beginPath(); ctx.arc(960, 275, 16, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(1060, 322, 12, 0, Math.PI * 2); ctx.fill();
+
+    // Minimalist low architectural furniture silhouette
+    ctx.fillStyle = 'rgba(10, 10, 14, 0.55)';
+    ctx.beginPath();
+    ctx.roundRect(470, 535, 620, 128, 20);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(245, 217, 139, 0.25)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // Editorial corner label
+    ctx.fillStyle = 'rgba(255,255,255,0.75)';
+    ctx.font = '600 24px "Be Vietnam Pro", sans-serif';
+    ctx.fillText(roomTitle.toUpperCase(), 76, 835);
+    ctx.fillStyle = 'rgba(245,217,139,0.75)';
+    ctx.font = '400 17px "Be Vietnam Pro", sans-serif';
+    ctx.fillText(mood, 76, 868);
+
+    return c.toDataURL('image/jpeg', 0.9);
+  }
+
+  function makeDemoLogo() {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="220" height="64" viewBox="0 0 220 64">
+      <polygon points="24,10 42,20 42,44 24,54 6,44 6,20" fill="none" stroke="#E5C158" stroke-width="2.2"/>
+      <line x1="24" y1="32" x2="42" y2="20" stroke="#E5C158" stroke-width="1.5"/>
+      <line x1="24" y1="32" x2="24" y2="54" stroke="#E5C158" stroke-width="1.5"/>
+      <text x="56" y="31" fill="#F5D98B" font-family="Georgia,serif" font-size="18" letter-spacing="4">AURELIA</text>
+      <text x="57" y="47" fill="#A9A9B3" font-family="sans-serif" font-size="9" letter-spacing="3">ATELIER</text>
+    </svg>`;
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+
+  function loadDemoProject() {
+    revokeAll();
+    state.edits = {};
+    state.tocExtra = [];
+    state.isDemo = true;
+    $('projName').value = 'Biệt Thự Thảo Điền';
+    $('projStudio').value = 'ATELIER AURELIA';
+    $('projMeta').value = 'TP. Hồ Chí Minh • 2026';
+
+    state.logoUrl = makeDemoLogo();
+    state.logoIsObjectUrl = false;
+    $('logoPreview').innerHTML = `<img src="${state.logoUrl}" alt="Logo">`;
+
+    const palettes = {
+      darkGold: { bg1: '#1C1A17', bg2: '#0B0B0E', floor: '#28241F', arch: 'rgba(212,175,55,0.12)', light: 'rgba(245,217,139,0.18)' },
+      warmStone: { bg1: '#3A342C', bg2: '#1C1915', floor: '#4A4237', arch: 'rgba(255,255,255,0.08)', light: 'rgba(255,235,190,0.2)' },
+      obsidian: { bg1: '#15171C', bg2: '#08090C', floor: '#22252D', arch: 'rgba(212,175,55,0.1)', light: 'rgba(255,255,255,0.12)' },
+      travertine: { bg1: '#4D4337', bg2: '#26211B', floor: '#5E5244', arch: 'rgba(245,217,139,0.14)', light: 'rgba(255,244,218,0.22)' }
+    };
+
+    const demoRooms = [
+      {
+        name: 'Phòng Khách & Thông Tầng',
+        imgs: [
+          makeEditorialArt('Phòng Khách & Thông Tầng', 'Ánh sáng tự nhiên & hệ vách đá Marble tự nhiên', palettes.darkGold),
+          makeEditorialArt('Phòng Khách & Thông Tầng', 'Góc sofa tiếp khách hướng vườn nhiệt đới', palettes.warmStone),
+          makeEditorialArt('Phòng Khách & Thông Tầng', 'Chi tiết đèn thả đồng thau & trần gỗ óc chó', palettes.obsidian)
+        ]
+      },
+      {
+        name: 'Bếp & Đảo Đá',
+        imgs: [
+          makeEditorialArt('Bếp & Đảo Đá', 'Đảo bếp nguyên khối kết hợp hệ tủ kịch trần', palettes.obsidian),
+          makeEditorialArt('Bếp & Đảo Đá', 'Khu vực bàn ăn 8 ghế & tủ rượu kính mờ', palettes.travertine)
+        ]
+      },
+      {
+        name: 'Phòng Ngủ Master',
+        imgs: [
+          makeEditorialArt('Phòng Ngủ Master', 'Không gian nghỉ ngơi tĩnh tại tông trầm ấm', palettes.warmStone),
+          makeEditorialArt('Phòng Ngủ Master', 'Phòng thay đồ Walk-in Closet kính sọc', palettes.darkGold),
+          makeEditorialArt('Phòng Ngủ Master', 'Góc đọc sách bên cửa sổ lớn', palettes.travertine)
+        ]
+      },
+      {
+        name: 'Phòng Tắm Đá Tự Nhiên',
+        imgs: [
+          makeEditorialArt('Phòng Tắm Đá Tự Nhiên', 'Bồn tắm độc lập & ánh sáng gián tiếp', palettes.obsidian),
+          makeEditorialArt('Phòng Tắm Đá Tự Nhiên', 'Hệ lavabo đôi đá Travertine & gương tròn', palettes.darkGold)
+        ]
+      }
+    ];
+
+    state.rooms = demoRooms.map((r) => ({
+      id: uid++,
+      name: r.name,
+      visible: true,
+      dividerIndex: 0,
+      imgs: r.imgs.map((url) => ({ id: uid++, url, isObjectUrl: false }))
+    }));
+    state.projectCover = null;
+    state.expandedRoomId = state.rooms[0].id;
+
+    renderBook();
+    renderRooms();
+    showToast('Đã khởi tạo Dự án mẫu (4 không gian · 10 ảnh)');
+  }
+
+  /* ========================================================================
+     10. EVENT WIRING
+     ======================================================================== */
+  // Sidebar Tabs + Sliding Indicator
+  document.querySelectorAll('.tab-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+      btn.classList.add('active');
+      $(`panel-${btn.dataset.tab}`).classList.add('active');
+      updateTabIndicator();
+    });
+  });
+  window.addEventListener('resize', updateTabIndicator);
+
+  // Sidebar collapse
+  $('toggleSidebarBtn').addEventListener('click', () => {
+    $('sidebar').classList.toggle('collapsed');
+  });
+
+  // UI Theme Dark/Light Toggle (Default Dark)
+  $('uiThemeBtn').addEventListener('click', () => {
+    const html = document.documentElement;
+    const isDark = html.getAttribute('data-ui-theme') === 'dark';
+    html.setAttribute('data-ui-theme', isDark ? 'light' : 'dark');
+    $('icSun').style.display = isDark ? 'none' : 'block';
+    $('icMoon').style.display = isDark ? 'block' : 'none';
+  });
+
+  // Zoom controls
+  const setZoom = (pct) => {
+    state.zoomPct = Math.max(60, Math.min(130, pct));
+    $('zoomVal').textContent = `${state.zoomPct}%`;
+    $('book').style.maxWidth = `${Math.round(1060 * (state.zoomPct / 100))}px`;
+  };
+  $('zoomIn').addEventListener('click', () => setZoom(state.zoomPct + 10));
+  $('zoomOut').addEventListener('click', () => setZoom(state.zoomPct - 10));
+  $('zoomVal').addEventListener('click', () => setZoom(100));
+
+  // File Inputs
+  ['dirInput', 'emptyDirInput', 'filesInput', 'emptyFilesInput'].forEach((id) => {
+    $(id).addEventListener('change', (e) => {
+      if (e.target.files.length) loadFiles(e.target.files);
+      e.target.value = '';
+    });
+  });
+
+  // Project Inputs
+  ['projName', 'projStudio', 'projMeta'].forEach((id) => $(id).addEventListener('input', () => {
+    const keys = { projName: ['cover-title', 'toc-proj'], projStudio: ['cover-studio', 'thanks-studio'], projMeta: ['cover-sub'] }[id];
+    keys.forEach((k) => delete state.edits[k]);
+    renderBook();
+  }));
+  document.addEventListener('paste', (e) => {
+    if (!e.target.closest?.('[contenteditable="true"]')) return;
+    e.preventDefault();
+    document.execCommand('insertText', false, e.clipboardData.getData('text/plain'));
+  });
+
+  // Logo Controls
+  $('logoInput').addEventListener('change', (e) => {
+    const f = e.target.files[0];
+    if (!f) return;
+    if (state.logoIsObjectUrl && state.logoUrl) URL.revokeObjectURL(state.logoUrl);
+    state.logoUrl = URL.createObjectURL(f);
+    state.logoIsObjectUrl = true;
+    $('logoPreview').innerHTML = `<img src="${state.logoUrl}" alt="Logo">`;
+    renderBook();
+    showToast('Đã cập nhật logo');
+  });
+  $('clearLogoBtn').addEventListener('click', () => {
+    if (state.logoIsObjectUrl && state.logoUrl) URL.revokeObjectURL(state.logoUrl);
+    state.logoUrl = '';
+    state.logoIsObjectUrl = false;
+    $('logoPreview').textContent = 'Trống';
+    renderBook();
+  });
+  $('logoSize').addEventListener('input', (e) => {
+    state.logoSize = +e.target.value;
+    $('logoSizeVal').textContent = `${state.logoSize}%`;
+    $('book').style.setProperty('--logo-w', `${state.logoSize}cqw`);
+  });
+  $('logoOpacity').addEventListener('input', (e) => {
+    state.logoOpacity = +e.target.value;
+    $('logoOpVal').textContent = `${state.logoOpacity}%`;
+    $('book').style.setProperty('--logo-op', String(state.logoOpacity / 100));
+  });
+  $('logoPosCtrl').addEventListener('click', (e) => {
+    const b = e.target.closest('.seg-item');
+    if (!b) return;
+    $('logoPosCtrl').querySelectorAll('.seg-item').forEach((x) => x.classList.remove('active'));
+    b.classList.add('active');
+    state.logoPos = b.dataset.pos;
+    renderBook();
+  });
+
+  // Paper Themes
+  $('paperThemes').addEventListener('click', (e) => {
+    const c = e.target.closest('.theme-card');
+    if (!c) return;
+    $('paperThemes').querySelectorAll('.theme-card').forEach((x) => x.classList.remove('active'));
+    c.classList.add('active');
+    state.paperTheme = c.dataset.paper;
+    renderBook();
+  });
+
+  // Global Fonts
+  $('globalHeadingFont').addEventListener('change', (e) => { state.headingFont = e.target.value; renderBook(); });
+  $('globalBodyFont').addEventListener('change', (e) => { state.bodyFont = e.target.value; renderBook(); });
+
+  // Per-page Layout
+  $('perGrid').addEventListener('click', (e) => {
+    const b = e.target.closest('.layout-btn');
+    if (!b) return;
+    $('perGrid').querySelectorAll('.layout-btn').forEach((x) => x.classList.remove('active'));
+    b.classList.add('active');
+    state.perPage = +b.dataset.per;
+    renderBook();
+  });
+
+  // Toggles
+  $('optCrop').addEventListener('change', (e) => {
+    state.fitMode = e.target.checked ? 'cover' : 'contain';
+    state.rooms.forEach((r) => r.imgs.forEach((im) => delete im.crop));
+    renderBook();
+  });
+  $('optRadius').addEventListener('change', (e) => { state.imgRadius = e.target.checked; renderBook(); });
+  $('optCaptions').addEventListener('change', (e) => { state.showCaptions = e.target.checked; renderBook(); });
+  const optMap = { optCover: 'cover', optToc: 'toc', optDivider: 'divider', optThanks: 'thanks', optFooter: 'footer' };
+  Object.entries(optMap).forEach(([id, k]) => {
+    $(id).addEventListener('change', (e) => { state.options[k] = e.target.checked; renderBook(); });
+  });
+
+  // Add Room / Clear All / Demo / Print
+  $('addRoomBtn').addEventListener('click', () => {
+    const r = { id: uid++, name: `Không gian ${state.rooms.length + 1}`, visible: true, dividerIndex: 0, imgs: [] };
+    state.rooms.push(r);
+    state.expandedRoomId = r.id;
+    renderRooms();
+    showToast('Đã thêm không gian mới');
+  });
+  $('clearAllBtn').addEventListener('click', () => {
+    if (!confirm('Xóa toàn bộ dự án?')) return;
+    revokeAll();
+    state.tocExtra = [];
+    state.isDemo = false;
+    state.rooms = [];
+    state.edits = {};
+    renderBook();
+    renderRooms();
+    showToast('Đã xóa toàn bộ dự án');
+  });
+  $('demoBtn').addEventListener('click', loadDemoProject);
+  $('emptyDemoBtn').addEventListener('click', loadDemoProject);
+  $('pdfBtn').addEventListener('click', () => {
+    if (!state.rooms.some((r) => r.visible && r.imgs.length)) {
+      showToast('Hãy tải ảnh hoặc mở Dự án mẫu trước khi xuất PDF');
+      return;
+    }
+    closeRichToolbar();
+    window.print();
+  });
+
+  /* Rich-Text Toolbar Event Wiring (Prevent Selection Loss) */
+  $('rtToolbar').addEventListener('mousedown', (e) => {
+    if (e.target.tagName !== 'INPUT') e.preventDefault();
+  });
+
+  $('rtToolbar').querySelectorAll('[data-cmd]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (!activeEditable) return;
+      restoreSelection();
+      document.execCommand(btn.dataset.cmd, false, null);
+      saveEditableState(activeEditable);
+    });
+  });
+
+  $('rtUpperBtn').addEventListener('click', () => {
+    if (!activeEditable) return;
+    const cur = activeEditable.style.textTransform === 'uppercase';
+    activeEditable.style.textTransform = cur ? 'none' : 'uppercase';
+    saveEditableState(activeEditable);
+  });
+
+  const adjustFontSize = (delta) => {
+    if (!activeEditable) return;
+    const pageW = activeEditable.closest('.page')?.clientWidth || 1000;
+    const curPx = parseFloat(getComputedStyle(activeEditable).fontSize) || 24;
+    const curCqw = (curPx / pageW) * 100;
+    const nextCqw = Math.max(1.0, Math.min(10.0, curCqw + delta));
+    activeEditable.style.fontSize = `${nextCqw.toFixed(2)}cqw`;
+    saveEditableState(activeEditable);
+  };
+  $('rtSizeUp').addEventListener('click', () => adjustFontSize(0.35));
+  $('rtSizeDown').addEventListener('click', () => adjustFontSize(-0.35));
+
+  $('rtToolbar').querySelectorAll('[data-align]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (!activeEditable) return;
+      activeEditable.style.textAlign = btn.dataset.align;
+      saveEditableState(activeEditable);
+    });
+  });
+
+  $('rtFontBtn').addEventListener('click', () => {
+    saveSelection();
+    $('colorPopover').classList.remove('open');
+    $('fontPopover').classList.toggle('open');
+  });
+  $('fontSearch').addEventListener('input', (e) => renderFontPopoverList(e.target.value));
+  $('gfontAddBtn').addEventListener('click', () => addGoogleFont($('gfontInput').value));
+  $('gfontInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') addGoogleFont($('gfontInput').value); });
+  $('gfontChips').addEventListener('click', (e) => {
+    const chip = e.target.closest('.font-chip');
+    if (chip) addGoogleFont(chip.dataset.gf);
+  });
+  $('localFontInput').addEventListener('change', (e) => {
+    if (e.target.files[0]) addLocalFontFile(e.target.files[0]);
+    e.target.value = '';
+  });
+
+  $('rtColorBtn').addEventListener('click', () => {
+    saveSelection();
+    $('fontPopover').classList.remove('open');
+    $('colorPopover').classList.toggle('open');
+  });
+  const applyColor = (hex) => {
+    if (!activeEditable) return;
+    restoreSelection();
+    const sel = window.getSelection();
+    if (sel && !sel.isCollapsed && activeEditable.contains(sel.anchorNode)) {
+      document.execCommand('foreColor', false, hex);
+    } else {
+      activeEditable.style.color = hex;
+    }
+    saveEditableState(activeEditable);
+  };
+  $('colorPopover').querySelectorAll('.color-dot').forEach((dot) => {
+    dot.onmousedown = (e) => e.preventDefault();
+    dot.onclick = () => { applyColor(dot.dataset.color); $('colorPopover').classList.remove('open'); };
+  });
+  $('nativeColor').addEventListener('input', (e) => applyColor(e.target.value));
+
+  $('rtResetBtn').addEventListener('click', () => {
+    if (!activeEditable) return;
+    activeEditable.removeAttribute('style');
+    activeEditable.textContent = activeEditable.textContent;
+    saveEditableState(activeEditable);
+    showToast('Đã đặt lại định dạng chữ');
+  });
+  $('rtCloseBtn').addEventListener('click', closeRichToolbar);
+
+  // Close popovers when clicking outside
+  document.addEventListener('mousedown', (e) => {
+    if (!e.target.closest('.rt-toolbar') && !e.target.closest('.rt-popover') && !e.target.closest('[contenteditable="true"]')) {
+      closeRichToolbar();
+    }
+  });
+
+  // Full-Window Drag & Drop
+  let dragDepth = 0;
+  window.addEventListener('dragenter', (e) => { if (!e.dataTransfer.types.includes('Files')) return; e.preventDefault(); dragDepth++; document.body.classList.add('dragging'); });
+  window.addEventListener('dragover', (e) => e.preventDefault());
+  window.addEventListener('dragleave', () => { dragDepth = Math.max(0, dragDepth - 1); if (dragDepth === 0) document.body.classList.remove('dragging'); });
+  window.addEventListener('drop', async (e) => {
+    e.preventDefault();
+    dragDepth = 0;
+    document.body.classList.remove('dragging');
+    try {
+      const items = [...(e.dataTransfer.items || [])];
+      const entries = items.map((i) => i.webkitGetAsEntry && i.webkitGetAsEntry()).filter(Boolean);
+      if (entries.length) {
+        const out = [];
+        for (const en of entries) await walkEntry(en, '', out);
+        loadFiles(out);
+      } else if (e.dataTransfer.files?.length) {
+        loadFiles(e.dataTransfer.files);
+      }
+    } catch {
+      showToast('Không thể đọc thư mục kéo thả');
+    }
+  });
+
+  /* ========================================================================
+     11. INITIALIZE
+     ======================================================================== */
+  populateFontSelectors();
+  attachSheenListeners();
+  requestAnimationFrame(updateTabIndicator);
+})();
+</script>
+</body>
+</html>
