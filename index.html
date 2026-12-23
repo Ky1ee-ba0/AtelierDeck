@@ -1659,6 +1659,7 @@ body{background:linear-gradient(var(--bg-grid) 1px,transparent 1px) 0 0/32px 32p
 .font-popover{max-height:calc(100vh - 160px);overflow-y:auto}
 .font-list{flex-shrink:0;max-height:180px}
 #book .photo-caption{font-family:var(--deck-caption-font,var(--deck-body-font))}
+.photo-caption{overflow-wrap:break-word}
 </style>
 </head>
 <body>
@@ -1678,7 +1679,7 @@ body{background:linear-gradient(var(--bg-grid) 1px,transparent 1px) 0 0/32px 32p
     </button>
     <div class="emblem" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#10201f"/><g transform="translate(5 5) scale(.84)"><path d="M10 54V28L32 9l22 19v26" fill="none" stroke="#F5D98B" stroke-width="3.5" stroke-linejoin="round"/><path d="M22 54V37a10 10 0 0 1 20 0v17" fill="none" stroke="#D4AF37" stroke-width="3"/><path d="M32 27v27M5 54h54" stroke="#F5D98B" stroke-width="1.5"/><circle cx="32" cy="9" r="3.5" fill="#F5D98B"/></g></svg></div>
     <div class="brand-meta">
-      <span class="brand-name">Atelier Deck <span class="ver">v0.0.7</span></span>
+      <span class="brand-name">Atelier Deck <span class="ver">v0.0.8</span></span>
       <span class="brand-sub">Hồ Sơ Dự Án</span>
     </div>
   </div>
@@ -2205,6 +2206,7 @@ body{background:linear-gradient(var(--bg-grid) 1px,transparent 1px) 0 0/32px 32p
     document.head.append(link);
   }
   function keepLogoClear() {
+    requestAnimationFrame(alignText);
     document.querySelectorAll('#book .page').forEach((page) => {
       const logo = page.querySelector('.page-logo');
       page.style.removeProperty('--safe-top'); page.style.removeProperty('--safe-bottom');
@@ -2212,6 +2214,31 @@ body{background:linear-gradient(var(--bg-grid) 1px,transparent 1px) 0 0/32px 32p
       const top = state.logoPos === 'pos-tr' || state.logoPos === 'pos-tl';
       const used = top ? logo.offsetTop + logo.offsetHeight : page.clientHeight - logo.offsetTop;
       page.style.setProperty(top ? '--safe-top' : '--safe-bottom', `${(used / page.clientWidth) * 100 + 1}cqw`);
+    });
+  }
+
+  // chú thích và chân trang bám theo mép ảnh thật
+  function alignText() {
+    document.querySelectorAll('#book .page').forEach((page) => {
+      const cells = [...page.querySelectorAll('.photo-cell')];
+      if (!cells.length) return;
+      const cq = (px) => `${(px / page.clientWidth) * 100}cqw`;
+      let left = Infinity, right = 0;
+      cells.forEach((cell) => {
+        const frame = cell.querySelector('.photo-frame'), img = frame.querySelector('img'), cap = cell.querySelector('.photo-caption');
+        if (!img.offsetWidth) return;
+        const x = cell.offsetParent.offsetLeft + cell.offsetLeft + img.offsetLeft;
+        left = Math.min(left, x); right = Math.max(right, x + img.offsetWidth);
+        if (!cap) return;
+        cap.style.marginLeft = cq(img.offsetLeft);
+        cap.style.width = cq(img.offsetWidth);
+        cap.style.transform = `translateY(-${cq(Math.max(0, frame.clientHeight - img.offsetTop - img.offsetHeight))})`;
+      });
+      const foot = page.querySelector('.page-foot');
+      if (!foot || !right) return;
+      const narrow = right - left < page.clientWidth * 0.4;
+      foot.style.left = narrow ? 'var(--m, 5cqw)' : cq(left);
+      foot.style.right = narrow ? 'var(--m, 5cqw)' : cq(page.clientWidth - right);
     });
   }
 
@@ -2599,7 +2626,7 @@ body{background:linear-gradient(var(--bg-grid) 1px,transparent 1px) 0 0/32px 32p
           img.src = im.url;
           img.alt = room.name;
           const ratio = () => img.style.setProperty('--r', img.naturalWidth / img.naturalHeight || 1.5);
-          img.onload = ratio;
+          img.onload = () => { ratio(); requestAnimationFrame(alignText); };
           frame.append(img);
           const on = !room.plan && (im.crop ?? (state.fitMode === 'cover'));
           frame.classList.add(on ? 'crop-on' : 'crop-off');
@@ -3266,6 +3293,7 @@ body{background:linear-gradient(var(--bg-grid) 1px,transparent 1px) 0 0/32px 32p
   $('margin').addEventListener('input', (e) => {
     state.margin = +e.target.value; $('marginVal').textContent = state.margin;
     $('book').style.setProperty('--m', `${state.margin}cqw`);
+    alignText();
   });
   $('radius').addEventListener('input', (e) => {
     state.radius = +e.target.value; $('radiusVal').textContent = state.radius;
@@ -3379,7 +3407,7 @@ body{background:linear-gradient(var(--bg-grid) 1px,transparent 1px) 0 0/32px 32p
   const FEEDBACK_EMAIL = 'lebaokybf3@gmail.com'; // điền Gmail nhận góp ý vào đây
   $('fbBtn').onclick = () => {
     if (!FEEDBACK_EMAIL) return showToast('Chưa cấu hình email nhận góp ý');
-    const q = new URLSearchParams({ view: 'cm', fs: '1', to: FEEDBACK_EMAIL, su: 'Góp ý Atelier Deck v0.0.7', body: `Lỗi hoặc góp ý:\n\n\nTrình duyệt: ${navigator.userAgent}` });
+    const q = new URLSearchParams({ view: 'cm', fs: '1', to: FEEDBACK_EMAIL, su: 'Góp ý Atelier Deck v0.0.8', body: `Lỗi hoặc góp ý:\n\n\nTrình duyệt: ${navigator.userAgent}` });
     window.open(`https://mail.google.com/mail/?${q}`, '_blank', 'noopener');
   };
   addEventListener('beforeunload', (e) => { if (state.rooms.length && !state.isDemo) e.preventDefault(); });
@@ -3407,7 +3435,7 @@ body{background:linear-gradient(var(--bg-grid) 1px,transparent 1px) 0 0/32px 32p
       book.querySelectorAll('.page, .page *').forEach((n) => used.add(getComputedStyle(n).fontFamily.split(',')[0].replace(/["']/g, '').trim()));
       let cssText = '', missing = false;
       for (const n of used) { try { cssText += await fontCss(n); } catch { missing = true; } }
-      await document.fonts.ready; fitText();
+      await document.fonts.ready; fitText(); alignText();
       const locked = [...book.querySelectorAll('.page [contenteditable]')].filter((n) => n.offsetHeight && n.offsetHeight < parseFloat(getComputedStyle(n).fontSize) * 1.7);
       locked.forEach((n) => { n.style.whiteSpace = 'nowrap'; });
       for (let i = 0; i < pages.length; i++) {
