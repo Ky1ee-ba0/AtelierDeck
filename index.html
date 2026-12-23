@@ -1581,6 +1581,24 @@ body.dragging .drag-overlay { display: grid; }
 @media(hover:none){.crop-btn{opacity:.85}}
 .toc-del{border:0;background:none;color:var(--paper-muted);cursor:pointer;font-size:2cqw}
 @media print{.crop-btn,.toc-del,.toc-add{display:none!important}}
+.editorial-scrim{inset:auto 0 0;background:rgba(8,8,10,.66);padding:3cqw 6cqw}
+.editorial-scrim .deck-h1{font-size:5cqw}
+.photo-grid.pg-1{inset:2.5cqw 2.5cqw 6cqw}
+.pbar{position:absolute;top:6px;right:6px;display:flex;gap:4px;opacity:0}
+.photo-frame:hover .pbar,.pbar:focus-within{opacity:1}
+.pbar>*{position:relative;overflow:hidden;border:0;border-radius:99px;padding:4px 9px;font:600 11px var(--font-ui);background:#000c;color:#fff;cursor:pointer}
+.pbar input{position:absolute;inset:0;opacity:0}
+.page-logo.pos-bl{left:4cqw;bottom:4.5cqw}
+.page-logo.pos-center{left:50%;top:50%;transform:translate(-50%,-50%);max-width:40cqw;max-height:30cqw}
+.cv-frame .full-bg{inset:3cqw;width:94cqw;height:calc(100% - 6cqw)}
+.cv-frame .editorial-scrim{inset:auto 16cqw 7cqw;text-align:center;align-items:center}
+.cv-split .full-bg{left:40%;width:60%}
+.cv-split .editorial-scrim{inset:0 60% 0 0;justify-content:center;background:var(--paper);color:var(--paper-ink);padding:5cqw}
+.cv-min .full-bg{inset:auto;left:14%;top:8%;width:72%;height:62%}
+.cv-min .editorial-scrim{background:none;color:var(--paper-ink);text-align:center;align-items:center;padding:2cqw}
+.cv-min .gold-hairline{display:none}
+@media(hover:none){.pbar{opacity:1}}
+@media print{.pbar{display:none!important}.page *{box-shadow:none!important;text-shadow:none!important;filter:none!important;backdrop-filter:none!important;transition:none!important}.page [contenteditable]{outline:0!important;background-image:none}}
 </style>
 </head>
 <body>
@@ -1734,6 +1752,10 @@ body.dragging .drag-overlay { display: grid; }
     <div class="sidebar-scroll">
       <!-- TAB 1: DỰ ÁN -->
       <section class="tab-panel active" id="panel-project">
+        <div class="drop-row">
+          <button class="btn" id="saveBtn">Lưu dự án</button>
+          <label class="btn file-pick">Mở dự án<input type="file" id="openInput" accept=".json"></label>
+        </div>
         <div class="drop-card">
           <p>Kéo thả thư mục dự án hoặc chọn ảnh trực tiếp từ máy</p>
           <div class="drop-row">
@@ -1781,19 +1803,22 @@ body.dragging .drag-overlay { display: grid; }
           </div>
           <div class="slider-row">
             <span>Độ mờ</span>
-            <input type="range" id="logoOpacity" min="20" max="100" value="95">
+            <input type="range" id="logoOpacity" min="5" max="100" value="95">
             <span id="logoOpVal">95%</span>
           </div>
           <div class="seg-row cols-3" id="logoPosCtrl">
             <button class="seg-item active" data-pos="pos-tr">Trên phải</button>
             <button class="seg-item" data-pos="pos-tl">Trên trái</button>
-            <button class="seg-item" data-pos="pos-br">Dưới phải</button>
+            <button class="seg-item" data-pos="pos-br">Dưới phải</button><button class="seg-item" data-pos="pos-bl">Dưới trái</button><button class="seg-item" data-pos="pos-center">Giữa (chìm)</button>
           </div>
         </div>
       </section>
 
       <!-- TAB 2: TRÌNH BÀY -->
       <section class="tab-panel" id="panel-design">
+        <div class="sec-title">Kiểu trang bìa</div>
+        <select class="glass-select" id="coverStyle"><option value="full">Ảnh tràn</option><option value="frame">Khung giữa</option><option value="split">Cột chữ</option><option value="min">Tối giản</option></select>
+        <label class="btn file-pick">Đổi ảnh bìa<input type="file" id="coverInput" accept="image/*"></label>
         <div class="sec-title">Giấy A4 Kiến trúc</div>
         <div class="theme-grid" id="paperThemes">
           <button class="theme-card active" data-paper="paper-obsidian">
@@ -1862,6 +1887,7 @@ body.dragging .drag-overlay { display: grid; }
       <!-- TAB 3: KHÔNG GIAN -->
       <section class="tab-panel" id="panel-rooms">
         <button class="btn" id="addRoomBtn" style="width:100%">+ Thêm không gian mới</button>
+        <label class="btn file-pick">+ Thêm mặt bằng<input type="file" id="planInput" multiple accept="image/*"></label>
         <div class="room-list" id="roomList"></div>
         <button class="btn" id="clearAllBtn" style="width:100%;color:#FF7B7B;" hidden>Xóa toàn bộ dự án</button>
       </section>
@@ -2190,6 +2216,7 @@ body.dragging .drag-overlay { display: grid; }
      6. RENDER A4 LANDSCAPE BOOK
      ======================================================================== */
   function getProjectCoverImg(visibleRooms) {
+    if (state.coverUrl) return { url: state.coverUrl };
     if (state.projectCover) {
       const r = visibleRooms.find((x) => x.id === state.projectCover.roomId);
       if (r) {
@@ -2197,7 +2224,7 @@ body.dragging .drag-overlay { display: grid; }
         if (im) return im;
       }
     }
-    return visibleRooms[0].imgs[0];
+    return (visibleRooms.find((r) => !r.plan) || visibleRooms[0]).imgs[0];
   }
 
   function renderBook() {
@@ -2260,6 +2287,7 @@ body.dragging .drag-overlay { display: grid; }
     if (state.options.cover) {
       const coverImg = getProjectCoverImg(visibleRooms);
       const p = createPage('Bìa dự án', 'sec-cover', 'Bìa dự án');
+      p.classList.add(`cv-${state.coverStyle || 'full'}`);
       const bg = el('img', 'full-bg');
       bg.src = coverImg.url;
       p.append(bg);
@@ -2276,10 +2304,10 @@ body.dragging .drag-overlay { display: grid; }
 
     // 2. TABLE OF CONTENTS (tự sang trang, thêm dòng tùy ý)
     if (state.options.toc) {
-      const rows = visibleRooms.map((r) => ({ room: r }))
+      const rows = state.rooms.filter((r) => r.visible && r.inToc !== false).map((r) => ({ room: r }))
         .concat(state.tocExtra.map((x) => ({ extra: x })));
       const PER = 7;
-      const total = Math.ceil(rows.length / PER);
+      const total = Math.max(1, Math.ceil(rows.length / PER));
       for (let n = 0; n < total; n++) {
         const p = createPage(total > 1 ? `Mục lục (${n + 1}/${total})` : 'Mục lục', n ? null : 'sec-toc', 'Mục lục');
         const wrap = el('div', 'toc-wrap');
@@ -2304,7 +2332,10 @@ body.dragging .drag-overlay { display: grid; }
               if (t) t.textContent = v;
               renderRooms();
             });
-            row.append(name, el('span', 'toc-cnt', `${r.imgs.length} góc nhìn`));
+            const hide = el('button', 'toc-del', '×');
+            hide.title = 'Bỏ khỏi mục lục';
+            hide.onclick = () => { r.inToc = false; renderBook(); };
+            row.append(name, el('span', 'toc-cnt', r.imgs.length ? `${r.imgs.length} góc nhìn` : ''), hide);
           } else {
             const x = item.extra;
             const del = el('button', 'toc-del', '×');
@@ -2321,12 +2352,17 @@ body.dragging .drag-overlay { display: grid; }
       const add = el('button', 'btn toc-add', '+ Thêm dòng mục lục');
       add.onclick = () => { state.tocExtra.push({ id: uid++ }); renderBook(); };
       pagesQueue[pagesQueue.length - 1].wrap.append(add);
+      if (state.rooms.some((r) => r.inToc === false)) {
+        const back = el('button', 'btn toc-add', 'Hiện lại các phòng đã bỏ');
+        back.onclick = () => { state.rooms.forEach((r) => delete r.inToc); renderBook(); };
+        pagesQueue[pagesQueue.length - 1].wrap.append(back);
+      }
     }
 
     // 3. ROOMS
     visibleRooms.forEach((room, rIdx) => {
       const roomAnchor = `sec-room-${room.id}`;
-      if (state.options.divider) {
+      if (state.options.divider && !room.plan) {
         const divImg = room.imgs[room.dividerIndex] || room.imgs[0];
         const p = createPage(`${room.name} — Mở đầu`, roomAnchor, room.name);
         const bg = el('img', 'full-bg');
@@ -2341,11 +2377,18 @@ body.dragging .drag-overlay { display: grid; }
         p.append(scrim);
       }
 
-      const totalRoomPages = Math.ceil(room.imgs.length / per);
-      for (let i = 0; i < room.imgs.length; i += per) {
-        const chunk = room.imgs.slice(i, i + per);
-        const pageIdx = Math.floor(i / per) + 1;
-        const anchor = !state.options.divider && i === 0 ? roomAnchor : null;
+      const size = room.per || per;
+      const chunks = [[]];
+      room.imgs.forEach((im) => {
+        const last = chunks[chunks.length - 1];
+        if (last.length && (last.length >= size || im.br)) chunks.push([im]); else last.push(im);
+      });
+      const totalRoomPages = chunks.length;
+      let i = 0;
+      for (let c = 0; c < chunks.length; i += chunks[c].length, c++) {
+        const chunk = chunks[c];
+        const pageIdx = c + 1;
+        const anchor = (!state.options.divider || room.plan) && i === 0 ? roomAnchor : null;
         const p = createPage(`${room.name} (${pageIdx}/${totalRoomPages})`, anchor, room.name);
 
         const gridCls = chunk.length === 1 ? 'pg-1' : chunk.length === 2 ? 'pg-2' : chunk.length === 3 ? 'pg-3' : chunk.length <= 4 ? 'pg-4' : 'pg-6';
@@ -2358,11 +2401,18 @@ body.dragging .drag-overlay { display: grid; }
           img.src = im.url;
           img.alt = room.name;
           frame.append(img);
-          const on = im.crop ?? (state.fitMode === 'cover');
+          const on = !room.plan && (im.crop ?? (state.fitMode === 'cover'));
           frame.classList.add(on ? 'crop-on' : 'crop-off');
-          const cb = el('button', 'crop-btn', on ? 'Bỏ crop' : 'Crop');
-          cb.onclick = () => { im.crop = !on; renderBook(); };
-          frame.append(cb);
+          const bar = el('div', 'pbar');
+          const btn = (t, fn) => { const x = el('button', '', t); x.onclick = fn; bar.append(x); };
+          if (!room.plan) btn(on ? 'Bỏ crop' : 'Crop', () => { im.crop = !on; renderBook(); });
+          const swap = el('label', '', 'Đổi ảnh');
+          const file = el('input'); file.type = 'file'; file.accept = 'image/*';
+          file.onchange = async () => { if (!file.files[0]) return; im.url = await readImg(file.files[0]); renderBook(); renderRooms(); };
+          swap.append(file); bar.append(swap);
+          btn('Làm bìa', () => { state.coverUrl = ''; state.projectCover = { roomId: room.id, imgId: im.id }; renderBook(); showToast('Đã đổi ảnh bìa'); });
+          if (i + idx > 0) btn(im.br ? 'Bỏ ngắt trang' : 'Ngắt trang', () => { im.br = !im.br; renderBook(); });
+          frame.append(bar);
           cell.append(frame);
 
           if (state.showCaptions) {
@@ -2489,6 +2539,11 @@ body.dragging .drag-overlay { display: grid; }
 
       // Drawer with thumbnails + Add photo button
       const drawer = el('div', 'room-drawer');
+      const sel = el('select', 'glass-select');
+      [0, 1, 2, 3, 4, 6].forEach((n) => { const o = el('option', '', n ? `${n} ảnh / trang` : 'Số ảnh: theo mặc định'); o.value = n; sel.append(o); });
+      sel.value = room.per || 0;
+      sel.onchange = () => { room.per = +sel.value; renderBook(); };
+      drawer.append(sel);
       const grid = el('div', 'thumb-grid');
       room.imgs.forEach((im, imIdx) => {
         const box = el('div', `thumb-box${room.dividerIndex === imIdx ? ' is-divider' : ''}`);
@@ -2499,7 +2554,7 @@ body.dragging .drag-overlay { display: grid; }
         const top = el('div', 'thumb-top');
         const covBtn = el('button', 't-btn', 'Bìa');
         covBtn.title = 'Đặt làm bìa dự án';
-        covBtn.onclick = () => { state.projectCover = { roomId: room.id, imgId: im.id }; renderBook(); showToast('Đã đặt làm ảnh bìa dự án'); };
+        covBtn.onclick = () => { state.coverUrl = ''; state.projectCover = { roomId: room.id, imgId: im.id }; renderBook(); showToast('Đã đặt làm ảnh bìa dự án'); };
 
         const divBtn = el('button', 't-btn', 'Nền');
         divBtn.title = 'Đặt làm nền trang ngăn phòng';
@@ -2533,9 +2588,9 @@ body.dragging .drag-overlay { display: grid; }
       addInp.type = 'file';
       addInp.multiple = true;
       addInp.accept = 'image/*';
-      addInp.onchange = (e) => {
+      addInp.onchange = async (e) => {
         const files = [...e.target.files].filter((f) => /\.(jpe?g|png|webp|avif)$/i.test(f.name));
-        files.forEach((f) => room.imgs.push({ id: uid++, url: URL.createObjectURL(f), isObjectUrl: true }));
+        for (const f of files) room.imgs.push({ id: uid++, url: await readImg(f) });
         renderBook();
         renderRooms();
         showToast(`Đã thêm ${files.length} ảnh vào ${room.name}`);
@@ -2564,7 +2619,19 @@ body.dragging .drag-overlay { display: grid; }
     state.rooms.forEach((r) => r.imgs.forEach((im) => { if (im.isObjectUrl) URL.revokeObjectURL(im.url); }));
   }
 
-  function loadFiles(list) {
+  async function readImg(f) {
+    const bm = await createImageBitmap(f);
+    const k = Math.min(1, 2000 / Math.max(bm.width, bm.height));
+    const c = document.createElement('canvas');
+    c.width = Math.round(bm.width * k); c.height = Math.round(bm.height * k);
+    const x = c.getContext('2d');
+    x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+    x.drawImage(bm, 0, 0, c.width, c.height);
+    bm.close();
+    return c.toDataURL('image/jpeg', 0.85);
+  }
+
+  async function loadFiles(list) {
     const files = [...list]
       .filter((f) => /\.(jpe?g|png|webp|avif)$/i.test(f.name))
       .sort((a, b) => (a.path || a.webkitRelativePath || a.name).localeCompare(b.path || b.webkitRelativePath || b.name, 'vi', { numeric: true }));
@@ -2580,12 +2647,13 @@ body.dragging .drag-overlay { display: grid; }
       state.isDemo = false;
     }
     const map = new Map();
-    files.forEach((f) => {
+    showToast(`Đang xử lý ${files.length} ảnh…`);
+    for (const f of files) {
       const parts = (f.path || f.webkitRelativePath || '').split('/').filter(Boolean);
       const rName = parts.length >= 2 ? parts[parts.length - 2] : 'Không gian chung';
       if (!map.has(rName)) map.set(rName, []);
-      map.get(rName).push({ id: uid++, url: URL.createObjectURL(f), isObjectUrl: true });
-    });
+      map.get(rName).push({ id: uid++, url: await readImg(f) });
+    }
 
     map.forEach((imgs, name) => {
       const found = state.rooms.find((r) => r.name === name);
@@ -2718,6 +2786,7 @@ body.dragging .drag-overlay { display: grid; }
     revokeAll();
     state.edits = {};
     state.tocExtra = [];
+    state.coverUrl = '';
     state.isDemo = true;
     $('projName').value = 'Biệt Thự Thảo Điền';
     $('projStudio').value = 'ATELIER AURELIA';
@@ -2842,12 +2911,12 @@ body.dragging .drag-overlay { display: grid; }
   });
 
   // Logo Controls
-  $('logoInput').addEventListener('change', (e) => {
+  $('logoInput').addEventListener('change', async (e) => {
     const f = e.target.files[0];
     if (!f) return;
     if (state.logoIsObjectUrl && state.logoUrl) URL.revokeObjectURL(state.logoUrl);
-    state.logoUrl = URL.createObjectURL(f);
-    state.logoIsObjectUrl = true;
+    state.logoUrl = await new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(f); });
+    state.logoIsObjectUrl = false;
     $('logoPreview').innerHTML = `<img src="${state.logoUrl}" alt="Logo">`;
     renderBook();
     showToast('Đã cập nhật logo');
@@ -2921,12 +2990,14 @@ body.dragging .drag-overlay { display: grid; }
     state.rooms.push(r);
     state.expandedRoomId = r.id;
     renderRooms();
+    renderBook();
     showToast('Đã thêm không gian mới');
   });
   $('clearAllBtn').addEventListener('click', () => {
     if (!confirm('Xóa toàn bộ dự án?')) return;
     revokeAll();
     state.tocExtra = [];
+    state.coverUrl = '';
     state.isDemo = false;
     state.rooms = [];
     state.edits = {};
@@ -2944,6 +3015,65 @@ body.dragging .drag-overlay { display: grid; }
     closeRichToolbar();
     window.print();
   });
+
+  const KEYS = ['rooms','projectCover','coverUrl','coverStyle','logoUrl','logoSize','logoOpacity','logoPos','paperTheme','headingFont','bodyFont','perPage','fitMode','imgRadius','showCaptions','options','tocExtra','edits'];
+  const FIELDS = ['projName','projStudio','projMeta'];
+  const fileName = () => $('projName').value.trim().replace(/[\\/:*?"<>|]+/g, ' ') || 'ho-so';
+  $('saveBtn').onclick = () => {
+    const data = { fields: FIELDS.map((id) => $(id).value), state: Object.fromEntries(KEYS.map((k) => [k, state[k]])) };
+    const a = el('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' }));
+    a.download = `${fileName()}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+  const clean = (html) => {
+    const t = document.createElement('template'); t.innerHTML = html;
+    t.content.querySelectorAll('*').forEach((n) => {
+      if (!/^(B|I|U|S|STRIKE|FONT|SPAN|DIV|BR|EM|STRONG)$/.test(n.tagName)) return n.remove();
+      [...n.attributes].forEach((a) => { if (!['style','face','color'].includes(a.name)) n.removeAttribute(a.name); });
+    });
+    return t.innerHTML;
+  };
+  $('openInput').onchange = async (e) => {
+    const f = e.target.files[0]; e.target.value = '';
+    if (!f) return;
+    try {
+      let max = 0;
+      const data = JSON.parse(await f.text(), (k, v) => { if (k === 'id') max = Math.max(max, v); return v; });
+      if (!Array.isArray(data.state.rooms)) throw new Error();
+      KEYS.forEach((k) => { if (data.state[k] !== undefined) state[k] = data.state[k]; });
+      Object.values(state.edits).forEach((x) => { x.html = clean(x.html); });
+      uid = max + 1; state.isDemo = false;
+      FIELDS.forEach((id, i) => { $(id).value = data.fields[i]; });
+      Object.entries({ optCrop: state.fitMode === 'cover', optRadius: state.imgRadius, optCaptions: state.showCaptions, optCover: state.options.cover, optToc: state.options.toc, optDivider: state.options.divider, optThanks: state.options.thanks, optFooter: state.options.footer }).forEach(([id, v]) => { $(id).checked = v; });
+      $('coverStyle').value = state.coverStyle || 'full';
+      $('globalHeadingFont').value = state.headingFont; $('globalBodyFont').value = state.bodyFont;
+      $('logoSize').value = state.logoSize; $('logoOpacity').value = state.logoOpacity;
+      $('logoSizeVal').textContent = `${state.logoSize}%`; $('logoOpVal').textContent = `${state.logoOpacity}%`;
+      $('logoPreview').textContent = state.logoUrl ? '' : 'Trống';
+      if (state.logoUrl) { const im = el('img'); im.src = state.logoUrl; $('logoPreview').append(im); }
+      [['perGrid','per',state.perPage],['paperThemes','paper',state.paperTheme],['logoPosCtrl','pos',state.logoPos]].forEach(([id, k, v]) => {
+        [...$(id).children].forEach((b) => b.classList.toggle('active', b.dataset[k] == v));
+      });
+      renderBook(); renderRooms(); showToast('Đã mở dự án');
+    } catch { showToast('Tệp dự án không hợp lệ'); }
+  };
+  $('coverStyle').onchange = (e) => { state.coverStyle = e.target.value; renderBook(); };
+  $('coverInput').onchange = async (e) => { if (!e.target.files[0]) return; state.coverUrl = await readImg(e.target.files[0]); e.target.value = ''; renderBook(); };
+  $('planInput').onchange = async (e) => {
+    const imgs = [];
+    for (const f of e.target.files) imgs.push({ id: uid++, url: await readImg(f) });
+    e.target.value = '';
+    if (!imgs.length) return;
+    const found = state.rooms.find((r) => r.plan);
+    if (found) found.imgs.push(...imgs);
+    else state.rooms.unshift({ id: uid++, name: 'Mặt bằng', plan: true, per: 1, visible: true, dividerIndex: 0, imgs });
+    renderBook(); renderRooms();
+  };
+  let oldTitle = document.title;
+  addEventListener('beforeprint', () => { oldTitle = document.title; document.title = fileName(); });
+  addEventListener('afterprint', () => { document.title = oldTitle; });
 
   /* Rich-Text Toolbar Event Wiring (Prevent Selection Loss) */
   $('rtToolbar').addEventListener('mousedown', (e) => {
