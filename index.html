@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Preloaded 16+ Vietnamese-Supported Architectural & Editorial Fonts -->
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Dancing+Script:wght@500;700&family=Fraunces:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Lexend:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&family=Manrope:wght@300;400;500;600;700&family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Newsreader:ital,wght@0,400;0,600;1,400&family=Oswald:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Prata&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Dancing+Script:wght@500;700&family=Fraunces:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Lexend:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&family=Manrope:wght@300;400;500;600;700&family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Newsreader:ital,wght@0,400;0,600;1,400&family=Oswald:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Prata&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* ==========================================================================
    1. DESIGN TOKENS — APPLE-INSPIRED LIQUID GLASS (OBSIDIAN · WHITE · GOLD)
@@ -1626,7 +1626,8 @@ body{background:linear-gradient(var(--bg-grid) 1px,transparent 1px) 0 0/32px 32p
 .color-popover{display:grid;grid-template-columns:repeat(9,24px);border-radius:18px}
 .color-popover input{grid-column:1/-1;width:100%!important}
 .ver{font:600 10px var(--font-ui);border:1px solid var(--gold-border);border-radius:9px;padding:1px 6px;color:var(--ink-muted)}
-.exporting .page,.exporting .page *{box-shadow:none!important;border-radius:0!important;outline:0!important}
+.exporting .page,.exporting .page *{box-shadow:none!important;outline:0!important}
+.exporting .page{border-radius:0!important}
 [hidden]{display:none!important}
 .emblem{background:none;border:0;box-shadow:none}
 .emblem svg{width:36px;height:36px}
@@ -1644,6 +1645,14 @@ body{background:linear-gradient(var(--bg-grid) 1px,transparent 1px) 0 0/32px 32p
 @media(max-width:600px){.emblem,#printBtn,#demoBtn,#uiThemeBtn{display:none!important}.brand-meta{display:none}}
 .sidebar.collapsed{width:0}
 @media print{#designPanel{display:none!important}}
+.photo-frame{container-type:size;display:flex;align-items:center;justify-content:center;border-radius:0}
+.photo-frame img{flex:none;width:min(100cqw,calc(100cqh*var(--r,1.5)));height:auto;aspect-ratio:var(--r,1.5);border-radius:calc(var(--rad,6)*.5cqmin)}
+.photo-frame.crop-on img,#book.fit-cover .photo-frame:not(.crop-off) img{width:100%;height:100%;aspect-ratio:auto}
+.tp-img:not(.bleed) img{border-radius:calc(var(--rad,6)*.06cqw)}
+.tp-text .deck-h1,.toc-title,.thanks-h{overflow-wrap:break-word;line-height:1.18}
+.tp-text>*{flex-shrink:0}
+#book .photo-grid{left:var(--m,5cqw);right:var(--m,5cqw);top:max(var(--m,5cqw),var(--safe-top,0px));bottom:max(var(--m,5cqw),7.4cqw,var(--safe-bottom,0px))}
+#book .photo-grid.no-foot{bottom:max(var(--m,5cqw),var(--safe-bottom,0px))}
 </style>
 </head>
 <body>
@@ -1663,7 +1672,7 @@ body{background:linear-gradient(var(--bg-grid) 1px,transparent 1px) 0 0/32px 32p
     </button>
     <div class="emblem" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#10201f"/><g transform="translate(5 5) scale(.84)"><path d="M10 54V28L32 9l22 19v26" fill="none" stroke="#F5D98B" stroke-width="3.5" stroke-linejoin="round"/><path d="M22 54V37a10 10 0 0 1 20 0v17" fill="none" stroke="#D4AF37" stroke-width="3"/><path d="M32 27v27M5 54h54" stroke="#F5D98B" stroke-width="1.5"/><circle cx="32" cy="9" r="3.5" fill="#F5D98B"/></g></svg></div>
     <div class="brand-meta">
-      <span class="brand-name">Atelier Deck <span class="ver">v0.0.3</span></span>
+      <span class="brand-name">Atelier Deck <span class="ver">v0.0.5</span></span>
       <span class="brand-sub">Hồ Sơ Dự Án</span>
     </div>
   </div>
@@ -1951,10 +1960,8 @@ body{background:linear-gradient(var(--bg-grid) 1px,transparent 1px) 0 0/32px 32p
             <span>Crop ảnh cho đầy khung</span>
             <span class="switch"><input type="checkbox" id="optCrop"><span class="switch-track"></span></span>
           </label>
-          <label class="toggle-row">
-            <span>Bo góc nhẹ cho ảnh</span>
-            <span class="switch"><input type="checkbox" id="optRadius" checked><span class="switch-track"></span></span>
-          </label>
+          <label class="slider-row"><span>Lề ảnh</span><input type="range" id="margin" min="2" max="12" value="5"><span id="marginVal">5</span></label>
+          <label class="slider-row"><span>Bo góc</span><input type="range" id="radius" min="0" max="50" value="6"><span id="radiusVal">6</span></label>
           <label class="toggle-row">
             <span>Chú thích ảnh (sửa trực tiếp)</span>
             <span class="switch"><input type="checkbox" id="optCaptions" checked><span class="switch-track"></span></span>
@@ -2038,7 +2045,9 @@ body{background:linear-gradient(var(--bg-grid) 1px,transparent 1px) 0 0/32px 32p
     bodyFont: 'Be Vietnam Pro',
     perPage: 2,
     fitMode: 'contain',
-    imgRadius: true,
+    radius: 6,
+    margin: 5,
+    localFonts: {},
     showCaptions: true,
     zoomPct: 100,
     options: { cover: true, toc: true, divider: true, thanks: true, footer: true },
@@ -2167,6 +2176,73 @@ body{background:linear-gradient(var(--bg-grid) 1px,transparent 1px) 0 0/32px 32p
     activeEditable = null;
   }
 
+  const MORE_FONTS = {
+    'Serif Thêm': ['EB Garamond', 'Merriweather', 'Noto Serif', 'Crimson Pro', 'Alegreya', 'Literata', 'Source Serif 4', 'Bitter', 'Roboto Slab', 'Playfair Display SC', 'Philosopher'],
+    'Sans Thêm': ['Roboto', 'Nunito', 'Raleway', 'Quicksand', 'Josefin Sans', 'Barlow', 'Archivo', 'Urbanist', 'Sora', 'Open Sans'],
+    'Tiêu Đề & Viết Tay': ['Unbounded', 'Lobster', 'Pacifico', 'Charm', 'Pattaya', 'Sriracha', 'Bungee', 'Anton']
+  };
+  Object.entries(MORE_FONTS).forEach(([cat, names]) => names.forEach((name) => {
+    if (!fontRegistry.some((f) => f.name === name)) fontRegistry.push({ name, cat, lazy: true });
+  }));
+  const fontUrls = (name) => [':ital,wght@0,400;0,500;0,600;0,700;1,400', ':wght@400;700', '']
+    .map((v) => `https://fonts.googleapis.com/css2?family=${encodeURIComponent(name).replace(/%20/g, '+')}${v}&display=swap`);
+  function ensureFont(name, i = 0) {
+    const f = fontRegistry.find((x) => x.name === name);
+    if (!f?.lazy) return;
+    f.lazy = false;
+    const link = el('link'); link.rel = 'stylesheet'; link.crossOrigin = 'anonymous'; link.href = fontUrls(name)[i];
+    link.onerror = () => { link.remove(); f.lazy = true; if (i < 2) ensureFont(name, i + 1); else showToast(`Không tải được font ${name}`); };
+    link.onload = () => document.fonts.ready.then(fitText);
+    document.head.append(link);
+  }
+  function keepLogoClear() {
+    document.querySelectorAll('#book .page').forEach((page) => {
+      const logo = page.querySelector('.page-logo');
+      page.style.removeProperty('--safe-top'); page.style.removeProperty('--safe-bottom');
+      if (!logo || !logo.offsetHeight || state.logoPos === 'pos-center') return;
+      const top = state.logoPos === 'pos-tr' || state.logoPos === 'pos-tl';
+      const used = top ? logo.offsetTop + logo.offsetHeight : page.clientHeight - logo.offsetTop;
+      page.style.setProperty(top ? '--safe-top' : '--safe-bottom', `${(used / page.clientWidth) * 100 + 1}cqw`);
+    });
+  }
+
+  function fitText() {
+    document.querySelectorAll('#book .tp-text').forEach((box) => {
+      const h = box.querySelector('.deck-h1');
+      if (!h || state.edits[h.dataset.editKey]?.style?.fontSize) return;
+      h.style.fontSize = '';
+      for (let size = 5; size > 2 && (box.scrollHeight > box.clientHeight + 1 || h.scrollWidth > h.clientWidth + 1); size -= 0.25) h.style.fontSize = `${size}cqw`;
+    });
+  }
+  function addLocalFace(name, url) {
+    const style = el('style', '', `@font-face{font-family:'${name.replace(/['\\<]/g, '')}';src:url(${url})}`);
+    document.head.append(style);
+    if (!fontRegistry.some((f) => f.name === name)) fontRegistry.unshift({ name, cat: 'Font Tải Từ Máy' });
+  }
+  const fontCache = new Map();
+  const toData = (blob) => new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(blob); });
+  async function fontCss(name) {
+    if (state.localFonts[name]) return `@font-face{font-family:'${name}';src:url(${state.localFonts[name]})}`;
+    if (!fontRegistry.some((f) => f.name === name)) return '';
+    if (!fontCache.has(name)) {
+      for (const url of fontUrls(name)) {
+        const res = await fetch(url);
+        if (!res.ok) continue;
+        const blocks = (await res.text()).split('/*').filter((b) => /^ (vietnamese|latin|latin-ext) \*\//.test(b));
+        const parts = await Promise.all(blocks.map(async (b) => {
+          let css = b.slice(b.indexOf('*/') + 2);
+          const src = css.match(/url\((https:[^)]+)\)/)?.[1];
+          if (src) css = css.replace(src, await toData(await (await fetch(src)).blob()));
+          return css;
+        }));
+        fontCache.set(name, parts.join(''));
+        break;
+      }
+    }
+    if (!fontCache.has(name)) throw new Error(`font ${name}`);
+    return fontCache.get(name);
+  }
+
   function populateFontSelectors() {
     // Global heading & body selects
     const hSel = $('globalHeadingFont');
@@ -2215,6 +2291,7 @@ body{background:linear-gradient(var(--bg-grid) 1px,transparent 1px) 0 0/32px 32p
   }
 
   function applyFontToActive(fontName) {
+    ensureFont(fontName);
     if (!activeEditable) return;
     restoreSelection();
     const sel = window.getSelection();
@@ -2229,16 +2306,13 @@ body{background:linear-gradient(var(--bg-grid) 1px,transparent 1px) 0 0/32px 32p
   }
 
   function addGoogleFont(rawName) {
-    const name = rawName.trim();
+    const name = rawName.trim().replace(/['"<>\\]/g, '');
     if (!name) return;
     if (!fontRegistry.some((f) => f.name.toLowerCase() === name.toLowerCase())) {
-      const link = document.createElement('link');
-      link.rel = 'stylesheet';
-      link.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(name)}:ital,wght@0,400;0,600;0,700;1,400&display=swap`;
-      document.head.append(link);
-      fontRegistry.unshift({ name, cat: 'Google Fonts Đã Thêm' });
+      fontRegistry.unshift({ name, cat: 'Google Fonts Đã Thêm', lazy: true });
       populateFontSelectors();
     }
+    ensureFont(name);
     if (activeEditable) applyFontToActive(name);
     else showToast(`Đã thêm font ${name} vào thư viện`);
     $('gfontInput').value = '';
@@ -2246,18 +2320,14 @@ body{background:linear-gradient(var(--bg-grid) 1px,transparent 1px) 0 0/32px 32p
 
   async function addLocalFontFile(file) {
     if (!file) return;
-    const cleanName = file.name.replace(/\.(ttf|otf|woff2?)$/i, '').replace(/[_-]+/g, ' ').trim() || 'Font Tùy Chỉnh';
+    const name = file.name.replace(/\.(ttf|otf|woff2?)$/i, '').replace(/[_-]+/g, ' ').replace(/['"<>\\]/g, '').trim() || 'Font Tùy Chỉnh';
     try {
-      const buf = await file.arrayBuffer();
-      const face = new FontFace(cleanName, buf);
-      await face.load();
-      document.fonts.add(face);
-      if (!fontRegistry.some((f) => f.name === cleanName)) {
-        fontRegistry.unshift({ name: cleanName, cat: 'Font Tải Từ Máy' });
-        populateFontSelectors();
-      }
-      if (activeEditable) applyFontToActive(cleanName);
-      showToast(`Đã nạp font cục bộ: ${cleanName}`);
+      await new FontFace(name, await file.arrayBuffer()).load();
+      state.localFonts[name] = await toData(file);
+      addLocalFace(name, state.localFonts[name]);
+      populateFontSelectors();
+      if (activeEditable) applyFontToActive(name);
+      showToast(`Đã nạp font: ${name}`);
     } catch {
       showToast('Không thể đọc tệp font này');
     }
@@ -2297,7 +2367,7 @@ body{background:linear-gradient(var(--bg-grid) 1px,transparent 1px) 0 0/32px 32p
   function applyTemplate(page, id, main, pool) {
     const t = TPL[id] || TPL.full;
     const imgs = [main, ...pool.filter((x) => x.url !== main.url)].slice(0, t[1]);
-    const media = el('div', `tp-img n${imgs.length}`);
+    const media = el('div', `tp-img n${imgs.length}${rectOf(t, t[3])[2] === 100 ? ' bleed' : ''}`);
     place(media, rectOf(t, t[3]));
     media.style.gridTemplateColumns = `repeat(${Math.min(t[2], imgs.length)}, 1fr)`;
     imgs.forEach((im) => { const i = el('img'); i.src = im.url; media.append(i); });
@@ -2367,7 +2437,8 @@ body{background:linear-gradient(var(--bg-grid) 1px,transparent 1px) 0 0/32px 32p
     book.style.setProperty('--deck-body-font', `'${state.bodyFont}', sans-serif`);
     book.style.setProperty('--logo-w', `${state.logoSize}cqw`);
     book.style.setProperty('--logo-op', String(state.logoOpacity / 100));
-    book.style.setProperty('--img-radius', state.imgRadius ? '0.45cqw' : '0');
+    book.style.setProperty('--rad', state.radius);
+    book.style.setProperty('--m', `${state.margin}cqw`);
     applyPaper(book);
 
     const projName = $('projName').value.trim() || 'Hồ sơ dự án';
@@ -2394,6 +2465,7 @@ body{background:linear-gradient(var(--bg-grid) 1px,transparent 1px) 0 0/32px 32p
         const lg = el('img', `page-logo ${state.logoPos}`);
         lg.src = state.logoUrl;
         lg.alt = 'Logo';
+        lg.onload = keepLogoClear;
         page.append(lg);
       }
 
@@ -2510,6 +2582,8 @@ body{background:linear-gradient(var(--bg-grid) 1px,transparent 1px) 0 0/32px 32p
           const img = el('img');
           img.src = im.url;
           img.alt = room.name;
+          const ratio = () => img.style.setProperty('--r', img.naturalWidth / img.naturalHeight || 1.5);
+          img.onload = ratio;
           frame.append(img);
           const on = !room.plan && (im.crop ?? (state.fitMode === 'cover'));
           frame.classList.add(on ? 'crop-on' : 'crop-off');
@@ -2597,6 +2671,9 @@ body{background:linear-gradient(var(--bg-grid) 1px,transparent 1px) 0 0/32px 32p
     $('statRooms').textContent = visibleRooms.length;
     $('statImgs').textContent = visibleRooms.reduce((s, r) => s + r.imgs.length, 0);
     $('statPages').textContent = totalPages;
+    keepLogoClear();
+    fitText();
+    document.fonts.ready.then(fitText);
   }
 
   /* ========================================================================
@@ -3124,6 +3201,7 @@ body{background:linear-gradient(var(--bg-grid) 1px,transparent 1px) 0 0/32px 32p
     state.logoSize = +e.target.value;
     $('logoSizeVal').textContent = `${state.logoSize}%`;
     $('book').style.setProperty('--logo-w', `${state.logoSize}cqw`);
+    keepLogoClear();
   });
   $('logoOpacity').addEventListener('input', (e) => {
     state.logoOpacity = +e.target.value;
@@ -3150,8 +3228,8 @@ body{background:linear-gradient(var(--bg-grid) 1px,transparent 1px) 0 0/32px 32p
   });
 
   // Global Fonts
-  $('globalHeadingFont').addEventListener('change', (e) => { state.headingFont = e.target.value; renderBook(); });
-  $('globalBodyFont').addEventListener('change', (e) => { state.bodyFont = e.target.value; renderBook(); });
+  $('globalHeadingFont').addEventListener('change', (e) => { state.headingFont = e.target.value; ensureFont(state.headingFont); renderBook(); });
+  $('globalBodyFont').addEventListener('change', (e) => { state.bodyFont = e.target.value; ensureFont(state.bodyFont); renderBook(); });
 
   // Per-page Layout
   $('perGrid').addEventListener('click', (e) => {
@@ -3169,7 +3247,14 @@ body{background:linear-gradient(var(--bg-grid) 1px,transparent 1px) 0 0/32px 32p
     state.rooms.forEach((r) => r.imgs.forEach((im) => delete im.crop));
     renderBook();
   });
-  $('optRadius').addEventListener('change', (e) => { state.imgRadius = e.target.checked; renderBook(); });
+  $('margin').addEventListener('input', (e) => {
+    state.margin = +e.target.value; $('marginVal').textContent = state.margin;
+    $('book').style.setProperty('--m', `${state.margin}cqw`);
+  });
+  $('radius').addEventListener('input', (e) => {
+    state.radius = +e.target.value; $('radiusVal').textContent = state.radius;
+    $('book').style.setProperty('--rad', state.radius);
+  });
   $('optCaptions').addEventListener('change', (e) => { state.showCaptions = e.target.checked; renderBook(); });
   const optMap = { optCover: 'cover', optToc: 'toc', optDivider: 'divider', optThanks: 'thanks', optFooter: 'footer' };
   Object.entries(optMap).forEach(([id, k]) => {
@@ -3209,7 +3294,7 @@ body{background:linear-gradient(var(--bg-grid) 1px,transparent 1px) 0 0/32px 32p
     window.print();
   });
 
-  const KEYS = ['rooms','projectCover','coverUrl','coverStyle','logoUrl','logoSize','logoOpacity','logoPos','paperTheme','headingFont','bodyFont','perPage','fitMode','imgRadius','showCaptions','options','tocExtra','edits','paperSize','orient','cw','ch','colors'];
+  const KEYS = ['rooms','projectCover','coverUrl','coverStyle','logoUrl','logoSize','logoOpacity','logoPos','paperTheme','headingFont','bodyFont','perPage','fitMode','radius','margin','localFonts','showCaptions','options','tocExtra','edits','paperSize','orient','cw','ch','colors'];
   const FIELDS = ['projName','projStudio','projMeta'];
   const fileName = () => $('projName').value.trim().replace(/[\\/:*?"<>|]+/g, ' ') || 'ho-so';
   $('saveBtn').onclick = () => {
@@ -3235,12 +3320,12 @@ body{background:linear-gradient(var(--bg-grid) 1px,transparent 1px) 0 0/32px 32p
       let max = 0;
       const data = JSON.parse(await f.text(), (k, v) => { if (k === 'id') max = Math.max(max, v); return v; });
       if (!Array.isArray(data.state.rooms)) throw new Error();
-      Object.assign(state, { paperSize: 'a4', orient: 'l', colors: {}, coverUrl: '', coverStyle: 'full', tocExtra: [], edits: {} });
+      Object.assign(state, { margin: 5, radius: 6, localFonts: {}, paperSize: 'a4', orient: 'l', colors: {}, coverUrl: '', coverStyle: 'full', tocExtra: [], edits: {} });
       KEYS.forEach((k) => { if (data.state[k] !== undefined) state[k] = data.state[k]; });
       Object.values(state.edits).forEach((x) => { x.html = clean(x.html); });
       uid = max + 1; state.isDemo = false;
       FIELDS.forEach((id, i) => { $(id).value = data.fields[i]; });
-      Object.entries({ optCrop: state.fitMode === 'cover', optRadius: state.imgRadius, optCaptions: state.showCaptions, optCover: state.options.cover, optToc: state.options.toc, optDivider: state.options.divider, optThanks: state.options.thanks, optFooter: state.options.footer }).forEach(([id, v]) => { $(id).checked = v; });
+      Object.entries({ optCrop: state.fitMode === 'cover', optCaptions: state.showCaptions, optCover: state.options.cover, optToc: state.options.toc, optDivider: state.options.divider, optThanks: state.options.thanks, optFooter: state.options.footer }).forEach(([id, v]) => { $(id).checked = v; });
       ['paperSize', 'orient', 'cw', 'ch'].forEach((k) => { $(k).value = state[k]; });
       $('globalHeadingFont').value = state.headingFont; $('globalBodyFont').value = state.bodyFont;
       $('logoSize').value = state.logoSize; $('logoOpacity').value = state.logoOpacity;
@@ -3250,6 +3335,15 @@ body{background:linear-gradient(var(--bg-grid) 1px,transparent 1px) 0 0/32px 32p
       [['perGrid','per',state.perPage],['paperThemes','paper',state.paperTheme],['logoPosCtrl','pos',state.logoPos]].forEach(([id, k, v]) => {
         [...$(id).children].forEach((b) => b.classList.toggle('active', b.dataset[k] == v));
       });
+      Object.entries(state.localFonts).forEach(([n, u]) => addLocalFace(n, u));
+      const saved = JSON.stringify(state.edits);
+      [state.headingFont, state.bodyFont, ...fontRegistry.filter((x) => saved.includes(x.name)).map((x) => x.name)].forEach((n) => {
+        if (!fontRegistry.some((x) => x.name === n)) fontRegistry.unshift({ name: n, cat: 'Google Fonts Đã Thêm', lazy: true });
+        ensureFont(n);
+      });
+      populateFontSelectors();
+      $('margin').value = state.margin; $('marginVal').textContent = state.margin;
+      $('radius').value = state.radius; $('radiusVal').textContent = state.radius;
       renderBook(); renderRooms(); showToast('Đã mở dự án');
     } catch { showToast('Tệp dự án không hợp lệ'); }
   };
@@ -3269,7 +3363,7 @@ body{background:linear-gradient(var(--bg-grid) 1px,transparent 1px) 0 0/32px 32p
   const FEEDBACK_EMAIL = 'lebaokybf3@gmail.com'; // điền Gmail nhận góp ý vào đây
   $('fbBtn').onclick = () => {
     if (!FEEDBACK_EMAIL) return showToast('Chưa cấu hình email nhận góp ý');
-    const q = new URLSearchParams({ view: 'cm', fs: '1', to: FEEDBACK_EMAIL, su: 'Góp ý Atelier Deck v0.0.3', body: `Lỗi hoặc góp ý:\n\n\nTrình duyệt: ${navigator.userAgent}` });
+    const q = new URLSearchParams({ view: 'cm', fs: '1', to: FEEDBACK_EMAIL, su: 'Góp ý Atelier Deck v0.0.5', body: `Lỗi hoặc góp ý:\n\n\nTrình duyệt: ${navigator.userAgent}` });
     window.open(`https://mail.google.com/mail/?${q}`, '_blank', 'noopener');
   };
   addEventListener('beforeunload', (e) => { if (state.rooms.length && !state.isDemo) e.preventDefault(); });
@@ -3292,17 +3386,26 @@ body{background:linear-gradient(var(--bg-grid) 1px,transparent 1px) 0 0/32px 32p
       const [w, h] = paper(), o = w > h ? 'l' : 'p';
       const pdf = new window.jspdf.jsPDF({ orientation: o, unit: 'mm', format: [w, h], compress: true });
       const pages = [...book.querySelectorAll('.page')];
+      btn.textContent = 'Đang nạp font…';
+      const used = new Set();
+      book.querySelectorAll('.page, .page *').forEach((n) => used.add(getComputedStyle(n).fontFamily.split(',')[0].replace(/["']/g, '').trim()));
+      let cssText = '', missing = false;
+      for (const n of used) { try { cssText += await fontCss(n); } catch { missing = true; } }
+      await document.fonts.ready; fitText();
+      const locked = [...book.querySelectorAll('.page [contenteditable]')].filter((n) => n.offsetHeight && n.offsetHeight < parseFloat(getComputedStyle(n).fontSize) * 1.7);
+      locked.forEach((n) => { n.style.whiteSpace = 'nowrap'; });
       for (let i = 0; i < pages.length; i++) {
         btn.textContent = `Đang xuất ${i + 1}/${pages.length}`;
         const data = await window.modernScreenshot.domToJpeg(pages[i], {
-          scale: +$('quality').value, quality: 0.9,
+          scale: +$('quality').value, quality: 0.9, font: { cssText },
           filter: (n) => !n.classList || !(n.classList.contains('pbar') || n.classList.contains('toc-del'))
         });
         if (i) pdf.addPage([w, h], o);
         pdf.addImage(data, 'JPEG', 0, 0, w, h, undefined, 'FAST');
       }
       pdf.save(`${fileName()}.pdf`);
-      showToast('Đã xuất PDF');
+      locked.forEach((n) => { n.style.whiteSpace = ''; });
+      showToast(missing ? 'Đã xuất PDF, nhưng có font chưa nhúng được. Hãy kiểm tra lại chữ' : 'Đã xuất PDF');
     } catch (err) {
       console.error(err);
       showToast('Xuất PDF lỗi (kiểm tra mạng). Có thể dùng nút In.');
