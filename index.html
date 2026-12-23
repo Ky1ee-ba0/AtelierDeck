@@ -1653,6 +1653,12 @@ body{background:linear-gradient(var(--bg-grid) 1px,transparent 1px) 0 0/32px 32p
 .tp-text>*{flex-shrink:0}
 #book .photo-grid{left:var(--m,5cqw);right:var(--m,5cqw);top:max(var(--m,5cqw),var(--safe-top,0px));bottom:max(var(--m,5cqw),7.4cqw,var(--safe-bottom,0px))}
 #book .photo-grid.no-foot{bottom:max(var(--m,5cqw),var(--safe-bottom,0px))}
+.tp-img{box-sizing:border-box;grid-auto-rows:minmax(0,1fr)}
+#fontAll{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#fontAll small{grid-column:1/-1}
+.font-popover{max-height:calc(100vh - 160px);overflow-y:auto}
+.font-list{flex-shrink:0;max-height:180px}
+#book .photo-caption{font-family:var(--deck-caption-font,var(--deck-body-font))}
 </style>
 </head>
 <body>
@@ -1672,7 +1678,7 @@ body{background:linear-gradient(var(--bg-grid) 1px,transparent 1px) 0 0/32px 32p
     </button>
     <div class="emblem" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#10201f"/><g transform="translate(5 5) scale(.84)"><path d="M10 54V28L32 9l22 19v26" fill="none" stroke="#F5D98B" stroke-width="3.5" stroke-linejoin="round"/><path d="M22 54V37a10 10 0 0 1 20 0v17" fill="none" stroke="#D4AF37" stroke-width="3"/><path d="M32 27v27M5 54h54" stroke="#F5D98B" stroke-width="1.5"/><circle cx="32" cy="9" r="3.5" fill="#F5D98B"/></g></svg></div>
     <div class="brand-meta">
-      <span class="brand-name">Atelier Deck <span class="ver">v0.0.5</span></span>
+      <span class="brand-name">Atelier Deck <span class="ver">v0.0.7</span></span>
       <span class="brand-sub">Hồ Sơ Dự Án</span>
     </div>
   </div>
@@ -1757,6 +1763,8 @@ body{background:linear-gradient(var(--bg-grid) 1px,transparent 1px) 0 0/32px 32p
 
 <!-- FONT PICKER POPOVER (KHO FONT VIỆT HÓA + GOOGLE FONTS + LOCAL UPLOAD) -->
 <div class="rt-popover font-popover liquid-glass" id="fontPopover">
+  <div id="fontAll"><small>Áp dụng font đang chọn cho:</small>
+    <button class="btn" data-scope="all">Tất cả chữ</button><button class="btn" data-scope="title">Mọi tiêu đề</button><button class="btn" data-scope="body">Mọi nội dung</button><button class="btn" data-scope="cap">Mọi chú thích ảnh</button></div>
   <input class="glass-input" type="text" id="fontSearch" placeholder="Tìm font Việt hóa...">
   <div class="font-list" id="fontList"></div>
   <div class="font-add-box">
@@ -2046,6 +2054,7 @@ body{background:linear-gradient(var(--bg-grid) 1px,transparent 1px) 0 0/32px 32p
     perPage: 2,
     fitMode: 'contain',
     radius: 6,
+    capFont: '',
     margin: 5,
     localFonts: {},
     showCaptions: true,
@@ -2283,7 +2292,6 @@ body{background:linear-gradient(var(--bg-grid) 1px,transparent 1px) 0 0/32px 32p
         btn.onmousedown = (e) => e.preventDefault();
         btn.onclick = () => {
           applyFontToActive(f.name);
-          $('fontPopover').classList.remove('open');
         };
         list.append(btn);
       });
@@ -2367,8 +2375,14 @@ body{background:linear-gradient(var(--bg-grid) 1px,transparent 1px) 0 0/32px 32p
   function applyTemplate(page, id, main, pool) {
     const t = TPL[id] || TPL.full;
     const imgs = [main, ...pool.filter((x) => x.url !== main.url)].slice(0, t[1]);
-    const media = el('div', `tp-img n${imgs.length}${rectOf(t, t[3])[2] === 100 ? ' bleed' : ''}`);
-    place(media, rectOf(t, t[3]));
+    const media = el('div', `tp-img n${imgs.length}${id === 'full' ? ' bleed' : ''}`);
+    const box = rectOf(t, t[3]);
+    place(media, box);
+    if (id !== 'full') {
+      // cạnh nào chạm mép trang thì chừa lề
+      const touches = [box[1] <= 6, box[0] + box[2] >= 94, box[1] + box[3] >= 94, box[0] <= 6];
+      media.style.padding = touches.map((x) => (x ? 'var(--m, 5cqw)' : '0')).join(' ');
+    }
     media.style.gridTemplateColumns = `repeat(${Math.min(t[2], imgs.length)}, 1fr)`;
     imgs.forEach((im) => { const i = el('img'); i.src = im.url; media.append(i); });
     const text = el('div', `tp-text ${t[5]}`);
@@ -2440,6 +2454,8 @@ body{background:linear-gradient(var(--bg-grid) 1px,transparent 1px) 0 0/32px 32p
     book.style.setProperty('--rad', state.radius);
     book.style.setProperty('--m', `${state.margin}cqw`);
     applyPaper(book);
+    if (state.capFont) book.style.setProperty('--deck-caption-font', `'${state.capFont}', sans-serif`);
+    else book.style.removeProperty('--deck-caption-font');
 
     const projName = $('projName').value.trim() || 'Hồ sơ dự án';
     const projStudio = $('projStudio').value.trim();
@@ -3294,7 +3310,7 @@ body{background:linear-gradient(var(--bg-grid) 1px,transparent 1px) 0 0/32px 32p
     window.print();
   });
 
-  const KEYS = ['rooms','projectCover','coverUrl','coverStyle','logoUrl','logoSize','logoOpacity','logoPos','paperTheme','headingFont','bodyFont','perPage','fitMode','radius','margin','localFonts','showCaptions','options','tocExtra','edits','paperSize','orient','cw','ch','colors'];
+  const KEYS = ['rooms','projectCover','coverUrl','coverStyle','logoUrl','logoSize','logoOpacity','logoPos','paperTheme','headingFont','bodyFont','perPage','fitMode','radius','margin','capFont','localFonts','showCaptions','options','tocExtra','edits','paperSize','orient','cw','ch','colors'];
   const FIELDS = ['projName','projStudio','projMeta'];
   const fileName = () => $('projName').value.trim().replace(/[\\/:*?"<>|]+/g, ' ') || 'ho-so';
   $('saveBtn').onclick = () => {
@@ -3320,7 +3336,7 @@ body{background:linear-gradient(var(--bg-grid) 1px,transparent 1px) 0 0/32px 32p
       let max = 0;
       const data = JSON.parse(await f.text(), (k, v) => { if (k === 'id') max = Math.max(max, v); return v; });
       if (!Array.isArray(data.state.rooms)) throw new Error();
-      Object.assign(state, { margin: 5, radius: 6, localFonts: {}, paperSize: 'a4', orient: 'l', colors: {}, coverUrl: '', coverStyle: 'full', tocExtra: [], edits: {} });
+      Object.assign(state, { capFont: '', margin: 5, radius: 6, localFonts: {}, paperSize: 'a4', orient: 'l', colors: {}, coverUrl: '', coverStyle: 'full', tocExtra: [], edits: {} });
       KEYS.forEach((k) => { if (data.state[k] !== undefined) state[k] = data.state[k]; });
       Object.values(state.edits).forEach((x) => { x.html = clean(x.html); });
       uid = max + 1; state.isDemo = false;
@@ -3363,7 +3379,7 @@ body{background:linear-gradient(var(--bg-grid) 1px,transparent 1px) 0 0/32px 32p
   const FEEDBACK_EMAIL = 'lebaokybf3@gmail.com'; // điền Gmail nhận góp ý vào đây
   $('fbBtn').onclick = () => {
     if (!FEEDBACK_EMAIL) return showToast('Chưa cấu hình email nhận góp ý');
-    const q = new URLSearchParams({ view: 'cm', fs: '1', to: FEEDBACK_EMAIL, su: 'Góp ý Atelier Deck v0.0.5', body: `Lỗi hoặc góp ý:\n\n\nTrình duyệt: ${navigator.userAgent}` });
+    const q = new URLSearchParams({ view: 'cm', fs: '1', to: FEEDBACK_EMAIL, su: 'Góp ý Atelier Deck v0.0.7', body: `Lỗi hoặc góp ý:\n\n\nTrình duyệt: ${navigator.userAgent}` });
     window.open(`https://mail.google.com/mail/?${q}`, '_blank', 'noopener');
   };
   addEventListener('beforeunload', (e) => { if (state.rooms.length && !state.isDemo) e.preventDefault(); });
@@ -3475,6 +3491,33 @@ body{background:linear-gradient(var(--bg-grid) 1px,transparent 1px) 0 0/32px 32p
     $('colorPopover').classList.remove('open');
     $('fontPopover').classList.toggle('open');
   });
+  function applyFontScope(scope) {
+    const font = $('rtFontLabel').textContent.trim();
+    if (!font) return;
+    ensureFont(font);
+    const isTitle = (k) => /^(cover-title|toc-title|thanks-title|room-\d+-title)$/.test(k);
+    const inScope = (k) => scope === 'all' || (scope === 'title' && isTitle(k)) || (scope === 'cap' && k.startsWith('caption-')) || (scope === 'body' && !isTitle(k));
+    // bỏ font chỉnh riêng từng dòng để font chung có hiệu lực
+    Object.entries(state.edits).forEach(([k, x]) => {
+      if (!inScope(k) && k !== activeEditable?.dataset.editKey) return; // dòng dùng để chọn font cũng trả về đúng nhóm của nó
+      if (x.style) x.style.fontFamily = '';
+      const t = document.createElement('template'); t.innerHTML = x.html;
+      t.content.querySelectorAll('[face]').forEach((n) => n.removeAttribute('face'));
+      t.content.querySelectorAll('[style]').forEach((n) => { n.style.fontFamily = ''; });
+      x.html = t.innerHTML;
+    });
+    if (scope === 'all' || scope === 'title') state.headingFont = font;
+    if (scope === 'all' || scope === 'body') state.bodyFont = font;
+    if (scope === 'all' || scope === 'body') state.capFont = '';
+    if (scope === 'cap') state.capFont = font;
+    $('globalHeadingFont').value = state.headingFont;
+    $('globalBodyFont').value = state.bodyFont;
+    closeRichToolbar();
+    renderBook();
+    showToast(`Đã áp dụng font ${font}`);
+  }
+  $('fontAll').addEventListener('mousedown', (e) => e.preventDefault());
+  $('fontAll').addEventListener('click', (e) => { const b = e.target.closest('[data-scope]'); if (b) applyFontScope(b.dataset.scope); });
   $('fontSearch').addEventListener('input', (e) => renderFontPopoverList(e.target.value));
   $('gfontAddBtn').addEventListener('click', () => addGoogleFont($('gfontInput').value));
   $('gfontInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') addGoogleFont($('gfontInput').value); });
